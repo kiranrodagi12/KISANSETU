@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+database.json
+*.pdf
+
+# Local backups and archives
+_backups/
+*.zip
+
+# Windows system files
+desktop.ini
+
+# Vercel local configuration
+.vercel/
+
+kisansetu-backend-starter/

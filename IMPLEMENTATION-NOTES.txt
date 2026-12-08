@@ -1,0 +1,4 @@
+DO NOT blindly overwrite the existing app before reviewing the merge.
+The starter server serves the project root (index.html) and expects to be placed in the project root with src/, migrations/, and scripts/.
+The current index.html is not yet API-integrated. The next milestone is to change its login, logout, booking, queue, telemetry, QR, bid, dispute, and state-loading functions to use fetch('/api/...') with credentials: 'same-origin'.
+The existing frontend has mock data and fake/demo claims. Keep them clearly labelled as simulated until a real external integration exists.
