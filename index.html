@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KisanSetu — Simple & Unified Smart Agricultural Hub</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#064e3b">
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
@@ -20,10 +21,22 @@
 
   <style>
     @keyframes scan-animation {
-      0% { top: 0%; opacity: 0.8; }
-      50% { top: 90%; opacity: 1; }
-      100% { top: 0%; opacity: 0.8; }
+      0% {
+        top: 0%;
+        opacity: 0.8;
+      }
+
+      50% {
+        top: 90%;
+        opacity: 1;
+      }
+
+      100% {
+        top: 0%;
+        opacity: 0.8;
+      }
     }
+
     .scanner-laser {
       position: absolute;
       left: 5%;
@@ -33,10 +46,19 @@
       box-shadow: 0 0 10px #10b981, 0 0 20px #10b981;
       animation: scan-animation 2.2s infinite ease-in-out;
     }
+
     @keyframes toast-in {
-      from { transform: translateY(-100%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
+
     .animate-toast {
       animation: toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -45,75 +67,153 @@
     #splash-screen {
       transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s ease;
     }
+
     .splash-fade-out {
       opacity: 0 !important;
       visibility: hidden !important;
       pointer-events: none !important;
     }
+
     @keyframes pulse-ring {
-      0% { transform: scale(0.9); opacity: 0.8; }
-      50% { transform: scale(1.15); opacity: 0.3; }
-      100% { transform: scale(0.9); opacity: 0.8; }
+      0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
     }
+
     .animate-pulse-ring {
       animation: pulse-ring 2.5s infinite ease-in-out;
     }
+
     @keyframes icon-pop {
-      0% { transform: scale(0.6) translateY(20px); opacity: 0; }
-      70% { transform: scale(1.08) translateY(-4px); opacity: 1; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
+      0% {
+        transform: scale(0.6) translateY(20px);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.08) translateY(-4px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
     }
+
     .animate-icon-pop {
       animation: icon-pop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
     @keyframes role-slide-up {
-      from { transform: translateY(15px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      from {
+        transform: translateY(15px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
-    .animate-role-1 { animation: role-slide-up 0.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .animate-role-2 { animation: role-slide-up 0.5s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .animate-role-3 { animation: role-slide-up 0.5s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    .animate-role-1 {
+      animation: role-slide-up 0.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-role-2 {
+      animation: role-slide-up 0.5s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-role-3 {
+      animation: role-slide-up 0.5s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
     @keyframes bar-fill {
-      from { width: 0%; }
-      to { width: 100%; }
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
     }
+
     .animate-bar-fill {
       animation: bar-fill 4.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     /* PULSING ALARM & MIC STYLES */
     @keyframes alert-pulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-      50% { transform: scale(1.04); box-shadow: 0 0 20px 6px rgba(239, 68, 68, 0.4); }
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      }
+
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 20px 6px rgba(239, 68, 68, 0.4);
+      }
     }
+
     .animate-alarm-pulse {
       animation: alert-pulse 1.2s infinite ease-in-out;
     }
+
     @keyframes mic-listening {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
-      50% { transform: scale(1.1); box-shadow: 0 0 16px 6px rgba(245, 158, 11, 0.5); }
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      }
+
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 16px 6px rgba(245, 158, 11, 0.5);
+      }
     }
+
     .animate-mic-listening {
       animation: mic-listening 1s infinite ease-in-out;
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-emerald-600 selection:text-white">
+
+<body
+  class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-emerald-600 selection:text-white">
 
   <!-- ========================================== -->
   <!-- HOME SCREEN OPENING ANIMATION OVERLAY -->
   <!-- Tailored for Farmer, Depot & B2B -->
   <!-- ========================================== -->
-  <div id="splash-screen" class="fixed inset-0 z-50 bg-gradient-to-b from-slate-950 via-emerald-950 to-slate-950 flex flex-col items-center justify-center p-6 text-white text-center">
-    
+  <div id="splash-screen"
+    class="fixed inset-0 z-50 bg-gradient-to-b from-slate-950 via-emerald-950 to-slate-950 flex flex-col items-center justify-center p-6 text-white text-center">
+
     <!-- Background Animated Pulse Glow -->
-    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-emerald-600/20 blur-3xl animate-pulse-ring pointer-events-none"></div>
+    <div
+      class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-emerald-600/20 blur-3xl animate-pulse-ring pointer-events-none">
+    </div>
 
     <div class="relative z-10 flex flex-col items-center max-w-sm w-full">
-      
+
       <!-- Brand Logo with Pop-in Animation -->
       <div class="relative mb-5 animate-icon-pop">
-        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-emerald-600 to-emerald-400 p-0.5 shadow-2xl shadow-emerald-900/60 flex items-center justify-center">
+        <div
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-emerald-600 to-emerald-400 p-0.5 shadow-2xl shadow-emerald-900/60 flex items-center justify-center">
           <div class="w-full h-full bg-emerald-950/70 rounded-[22px] flex items-center justify-center backdrop-blur-sm">
             <i data-lucide="sprout" class="w-11 h-11 text-amber-300"></i>
           </div>
@@ -149,7 +249,9 @@
 
       <!-- Animated Progress Loader Bar -->
       <div class="w-48 bg-slate-800/80 rounded-full h-1.5 overflow-hidden border border-emerald-800/60">
-        <div class="bg-gradient-to-r from-emerald-400 via-amber-300 to-emerald-400 h-full rounded-full animate-bar-fill"></div>
+        <div
+          class="bg-gradient-to-r from-emerald-400 via-amber-300 to-emerald-400 h-full rounded-full animate-bar-fill">
+        </div>
       </div>
       <span class="text-[10px] text-slate-400 font-mono mt-2 tracking-wider">INITIALIZING GATEWAY...</span>
 
@@ -158,12 +260,13 @@
 
 
   <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+  </div>
 
   <!-- TOP HEADER -->
   <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-40 border-b border-emerald-800/60">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
-      
+
       <div class="flex items-center space-x-3 cursor-pointer" onclick="goToHome()">
         <div class="bg-gradient-to-br from-emerald-500 to-emerald-700 p-2.5 rounded-xl shadow-inner">
           <i data-lucide="sprout" class="w-6 h-6 text-amber-300"></i>
@@ -172,30 +275,36 @@
           <h1 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
             KisanSetu
           </h1>
-          <p class="text-xs text-emerald-300 font-medium tracking-wide">Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal</p>
+          <p class="text-xs text-emerald-300 font-medium tracking-wide">Simple Smart Mandi Hub • Farmer, Officer & Buyer
+            Portal</p>
         </div>
       </div>
 
       <!-- Controls: Network Status, Alerts, Language, Session -->
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        
+
         <!-- Offline/Online badge -->
-        <div id="net-status-badge" class="bg-emerald-900/90 border border-emerald-700/80 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-emerald-300">
+        <div id="net-status-badge"
+          class="bg-emerald-900/90 border border-emerald-700/80 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-emerald-300">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="net-status-text">Online</span>
         </div>
 
         <!-- Alerts Drawer Button -->
-        <button type="button" onclick="toggleAlertDrawer(true)" class="bg-emerald-900/90 hover:bg-emerald-800 px-3 py-2 rounded-xl border border-emerald-700/80 text-xs font-bold text-amber-300 flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+        <button type="button" onclick="toggleAlertDrawer(true)"
+          class="bg-emerald-900/90 hover:bg-emerald-800 px-3 py-2 rounded-xl border border-emerald-700/80 text-xs font-bold text-amber-300 flex items-center gap-1.5 transition shadow-sm cursor-pointer">
           <i data-lucide="bell-ring" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Alerts</span>
-          <span id="alert-counter-badge" class="bg-amber-400 text-slate-900 px-1.5 py-0.2 rounded-full text-[10px] font-black">2</span>
+          <span id="alert-counter-badge"
+            class="bg-amber-400 text-slate-900 px-1.5 py-0.2 rounded-full text-[10px] font-black">2</span>
         </button>
 
         <!-- Language Selector -->
-        <div class="flex items-center bg-emerald-900/90 hover:bg-emerald-800/90 px-3 py-2 rounded-xl border border-emerald-700/80 shadow-sm transition">
+        <div
+          class="flex items-center bg-emerald-900/90 hover:bg-emerald-800/90 px-3 py-2 rounded-xl border border-emerald-700/80 shadow-sm transition">
           <i data-lucide="languages" class="w-4 h-4 text-emerald-300 mr-2"></i>
-          <select id="global-lang-select" onchange="changeLanguage(this.value)" class="bg-transparent text-xs text-white border-none focus:outline-none cursor-pointer font-semibold">
+          <select id="global-lang-select" onchange="changeLanguage(this.value)"
+            class="bg-transparent text-xs text-white border-none focus:outline-none cursor-pointer font-semibold">
             <option value="en" class="bg-slate-900 text-white">English (EN)</option>
             <option value="hi" class="bg-slate-900 text-white">हिन्दी (Hindi)</option>
             <option value="mr" class="bg-slate-900 text-white">मराठी (Marathi)</option>
@@ -207,10 +316,12 @@
         <!-- Session Controls -->
         <div id="session-controls" class="hidden flex items-center gap-3">
           <div class="hidden sm:block text-right">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300" id="session-user-role">Role</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300" id="session-user-role">Role
+            </div>
             <div class="text-xs font-mono text-amber-300" id="session-user-id">ID</div>
           </div>
-          <button type="button" onclick="handleLogout()" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-600 transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <button type="button" onclick="handleLogout()"
+            class="bg-emerald-800 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-600 transition flex items-center gap-1.5 shadow-sm cursor-pointer">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             <span>Logout</span>
           </button>
@@ -228,7 +339,7 @@
     <!-- ========================================== -->
     <div id="view-login" class="max-w-md mx-auto w-full my-auto">
       <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-        
+
         <div class="p-8 bg-gradient-to-b from-slate-900 to-slate-950 text-white text-center relative">
           <div class="inline-flex p-3.5 bg-emerald-600 rounded-2xl mb-3 shadow-lg shadow-emerald-950/50">
             <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
@@ -239,13 +350,16 @@
 
         <div class="p-6 sm:p-8">
           <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6 text-xs font-bold">
-            <button type="button" id="role-btn-farmer" onclick="setLoginRole('farmer')" class="py-3 rounded-xl bg-white text-emerald-800 shadow-sm transition flex flex-col items-center gap-1.5 cursor-pointer">
+            <button type="button" id="role-btn-farmer" onclick="setLoginRole('farmer')"
+              class="py-3 rounded-xl bg-white text-emerald-800 shadow-sm transition flex flex-col items-center gap-1.5 cursor-pointer">
               <i data-lucide="user" class="w-4 h-4"></i> <span>Farmer</span>
             </button>
-            <button type="button" id="role-btn-depot" onclick="setLoginRole('depot')" class="py-3 rounded-xl text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1.5 cursor-pointer">
+            <button type="button" id="role-btn-depot" onclick="setLoginRole('depot')"
+              class="py-3 rounded-xl text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1.5 cursor-pointer">
               <i data-lucide="building" class="w-4 h-4"></i> <span>Depot Officer</span>
             </button>
-            <button type="button" id="role-btn-b2b" onclick="setLoginRole('b2b')" class="py-3 rounded-xl text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1.5 cursor-pointer">
+            <button type="button" id="role-btn-b2b" onclick="setLoginRole('b2b')"
+              class="py-3 rounded-xl text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1.5 cursor-pointer">
               <i data-lucide="briefcase" class="w-4 h-4"></i> <span>B2B Buyer</span>
             </button>
           </div>
@@ -253,29 +367,34 @@
           <!-- FARMER LOGIN FORM -->
           <form id="form-farmer" onsubmit="event.preventDefault(); submitFarmerLogin();" class="space-y-4">
 
-          <!-- VOICE LOGIN INPUT ("BOL KAR BATAO") -->
-          <div class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-2xl flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i data-lucide="mic" class="w-4 h-4 text-amber-700"></i>
-              <span class="text-xs font-bold text-amber-950">Bol Kar Login Karein (बोल कर लॉगिन)</span>
+            <!-- VOICE LOGIN INPUT ("BOL KAR BATAO") -->
+            <div
+              class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-2xl flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="mic" class="w-4 h-4 text-amber-700"></i>
+                <span class="text-xs font-bold text-amber-950">Bol Kar Login Karein (बोल कर लॉगिन)</span>
+              </div>
+              <button type="button" onclick="startVoiceInputForField('login-kisan-id')"
+                class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow cursor-pointer">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span>Speak ID</span>
+              </button>
             </div>
-            <button type="button" onclick="startVoiceInputForField('login-kisan-id')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow cursor-pointer">
-              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-              <span>Speak ID</span>
-            </button>
-          </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Kisan ID / PM-KISAN Reg No.</label>
-              <input type="text" id="login-kisan-id" placeholder="e.g., KISAN-MH-88291" value="KISAN-MH-88291" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+              <input type="text" id="login-kisan-id" placeholder="e.g., KISAN-MH-88291" value="KISAN-MH-88291"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">PIN / OTP</label>
-              <input type="password" id="login-farmer-pin" value="1234" placeholder="••••" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+              <input type="password" id="login-farmer-pin" value="1234" placeholder="••••"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
             </div>
 
-            <button type="submit" class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+            <button type="submit"
+              class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
               <i data-lucide="log-in" class="w-4 h-4"></i>
               <span>Open Farmer Dashboard</span>
             </button>
@@ -285,12 +404,14 @@
           <form id="form-depot" onsubmit="event.preventDefault(); submitDepotLogin();" class="hidden space-y-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Depot Officer ID</label>
-              <input type="text" id="login-officer-id" placeholder="e.g., OFF-PUN-084" value="OFF-PUN-084" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+              <input type="text" id="login-officer-id" placeholder="e.g., OFF-PUN-084" value="OFF-PUN-084"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Depot Station</label>
-              <select id="login-depot-center" class="w-full text-sm border-slate-300 rounded-xl p-3 border bg-white focus:ring-2 focus:ring-emerald-500">
+              <select id="login-depot-center"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border bg-white focus:ring-2 focus:ring-emerald-500">
                 <option value="APMC Depot Pune East">APMC Depot Pune East (Terminal #04)</option>
                 <option value="Hadapsar Grain Depot">Hadapsar Grain Depot (Terminal #01)</option>
                 <option value="Baramati Grain Hub">Baramati Grain Hub (Terminal #02)</option>
@@ -299,15 +420,18 @@
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Depot Officer PIN</label>
-              <input type="password" id="login-officer-pin" value="depot2026" placeholder="••••" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+              <input type="password" id="login-officer-pin" value="depot2026" placeholder="••••"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Terminal Security Key</label>
-              <input type="password" id="login-officer-key" value="depot2026" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+              <input type="password" id="login-officer-key" value="depot2026"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
             </div>
 
-            <button type="submit" class="w-full min-h-[48px] bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+            <button type="submit"
+              class="w-full min-h-[48px] bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
               <i data-lucide="key" class="w-4 h-4"></i>
               <span>Authenticate Depot Terminal</span>
             </button>
@@ -317,20 +441,24 @@
           <form id="form-b2b" onsubmit="event.preventDefault(); submitB2BLogin();" class="hidden space-y-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">GSTIN</label>
-              <input type="text" id="login-gstin" maxlength="15" value="27AAACS1429B1Z8" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono uppercase">
+              <input type="text" id="login-gstin" maxlength="15" value="27AAACS1429B1Z8"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono uppercase">
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Trade Entity Name</label>
-              <input type="text" id="login-trade-name" value="AgroFoods Logistics Ltd" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500">
+              <input type="text" id="login-trade-name" value="AgroFoods Logistics Ltd"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500">
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-              <input type="password" id="login-b2b-pass" value="marketpass" class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+              <input type="password" id="login-b2b-pass" value="marketpass"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
             </div>
 
-            <button type="submit" class="w-full min-h-[48px] bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+            <button type="submit"
+              class="w-full min-h-[48px] bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
               <i data-lucide="briefcase" class="w-4 h-4"></i>
               <span>Access B2B Marketplace</span>
             </button>
@@ -346,7 +474,8 @@
     <div id="view-farmer" class="hidden space-y-6">
 
       <!-- 1. SIMPLE PRICE COMPARATOR: MSP vs OPEN MARKET -->
-      <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white p-4 sm:p-5 rounded-3xl border border-emerald-700 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div
+        class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white p-4 sm:p-5 rounded-3xl border border-emerald-700 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div class="flex items-center gap-2 text-xs font-bold text-emerald-300 uppercase tracking-wider">
             <i data-lucide="trending-up" class="w-4 h-4 text-amber-300"></i>
@@ -370,68 +499,81 @@
             <span class="text-[10px] text-emerald-400 font-bold block">+₹115 Net Profit!</span>
           </div>
 
-          <button type="button" onclick="switchToB2BFromFarmer()" class="min-h-[44px] bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-2xl text-xs transition shadow cursor-pointer flex items-center gap-1.5 active:scale-95">
+          <button type="button" onclick="switchToB2BFromFarmer()"
+            class="min-h-[44px] bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-2xl text-xs transition shadow cursor-pointer flex items-center gap-1.5 active:scale-95">
             <span>Sell on Open Market</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       </div>
 
-      
+
       <!-- ========================================== -->
       <!-- FARMER EMPOWERMENT BAR: VOICE SEARCH & SMART TOKEN ALARM -->
       <!-- ========================================== -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
         <!-- VOICE SEARCH / MIC INPUT ("BOL KAR BATAO") -->
-        <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+        <div
+          class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <div class="p-2 bg-amber-100 rounded-xl text-amber-800">
                 <i data-lucide="mic" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="text-xs font-black text-slate-800 uppercase tracking-wider">Bol Kar Khojein (Voice Search)</h3>
-                <p class="text-[11px] text-slate-500">Speak in Hindi, Marathi, or English to check status or book slot</p>
+                <h3 class="text-xs font-black text-slate-800 uppercase tracking-wider">Bol Kar Khojein (Voice Search)
+                </h3>
+                <p class="text-[11px] text-slate-500">Speak in Hindi, Marathi, or English to check status or book slot
+                </p>
               </div>
             </div>
-            <button type="button" id="main-mic-btn" onclick="startGlobalVoiceAssistant()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-2xl text-xs flex items-center gap-2 shadow cursor-pointer transition active:scale-95">
+            <button type="button" id="main-mic-btn" onclick="startGlobalVoiceAssistant()"
+              class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-2xl text-xs flex items-center gap-2 shadow cursor-pointer transition active:scale-95">
               <i data-lucide="mic" class="w-4 h-4"></i>
               <span id="mic-btn-label">Speak (बोला)</span>
             </button>
           </div>
 
-          <div id="voice-transcript-box" class="hidden p-3 bg-amber-50/80 rounded-2xl border border-amber-200 text-xs text-amber-900 font-medium">
+          <div id="voice-transcript-box"
+            class="hidden p-3 bg-amber-50/80 rounded-2xl border border-amber-200 text-xs text-amber-900 font-medium">
             <span class="font-bold text-[10px] text-amber-700 uppercase block mb-0.5">Live Voice Recognition:</span>
             <span id="voice-transcript-text" class="italic">"Listening... Speak now"</span>
           </div>
         </div>
 
         <!-- SMART TOKEN AUDIO ALARM ("CHALA MANDI CHALA") -->
-        <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+        <div
+          class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <div class="p-2 bg-emerald-100 rounded-xl text-emerald-800">
                 <i data-lucide="bell" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="text-xs font-black text-slate-800 uppercase tracking-wider">Chala Mandi Alarm (Smart Queue Alert)</h3>
+                <h3 class="text-xs font-black text-slate-800 uppercase tracking-wider">Chala Mandi Alarm (Smart Queue
+                  Alert)</h3>
                 <p class="text-[11px] text-slate-500">Alerts you with loud siren & voice when 2 carts are left ahead</p>
               </div>
             </div>
 
             <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="token-alarm-toggle" onchange="toggleTokenAlarm(this.checked)" checked class="sr-only peer">
-              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:width-5 after:transition-all peer-checked:bg-emerald-600"></div>
+              <input type="checkbox" id="token-alarm-toggle" onchange="toggleTokenAlarm(this.checked)" checked
+                class="sr-only peer">
+              <div
+                class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:width-5 after:transition-all peer-checked:bg-emerald-600">
+              </div>
             </label>
           </div>
 
-          <div id="alarm-status-pill" class="p-2.5 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs flex items-center justify-between">
+          <div id="alarm-status-pill"
+            class="p-2.5 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs flex items-center justify-between">
             <span class="text-emerald-800 font-bold flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               <span>Alarm Armed: Alert when &le; 2 carts left</span>
             </span>
-            <button type="button" onclick="triggerSimulatedAlarm()" class="text-[10px] font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 px-2.5 py-1 rounded-lg transition cursor-pointer">
+            <button type="button" onclick="triggerSimulatedAlarm()"
+              class="text-[10px] font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 px-2.5 py-1 rounded-lg transition cursor-pointer">
               Test Siren
             </button>
           </div>
@@ -442,15 +584,18 @@
       <!-- ========================================== -->
       <!-- MANDI KAMAI CALCULATOR (EARNINGS & NO HIDDEN CUTS) -->
       <!-- ========================================== -->
-      <div class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-6 rounded-3xl border border-emerald-800 shadow-xl space-y-4">
+      <div
+        class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-6 rounded-3xl border border-emerald-800 shadow-xl space-y-4">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <div>
-            <div class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider mb-1">
+            <div
+              class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider mb-1">
               <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
               <span>Mandi Kamai Calculator</span>
             </div>
             <h3 class="text-base font-black text-white">Know Your Net Earnings Before Leaving Village</h3>
-            <p class="text-xs text-emerald-300/80">Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to Bank</p>
+            <p class="text-xs text-emerald-300/80">Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to
+              Bank</p>
           </div>
 
           <div class="text-right">
@@ -462,10 +607,13 @@
         <div class="bg-slate-950/60 p-4 sm:p-5 rounded-2xl border border-emerald-700/50 space-y-4">
           <div>
             <div class="flex justify-between items-center text-xs mb-1.5">
-              <label for="kamai-weight-slider" class="font-bold text-slate-200">Select Your Crop Weight (Quintals):</label>
+              <label for="kamai-weight-slider" class="font-bold text-slate-200">Select Your Crop Weight
+                (Quintals):</label>
               <span class="text-base font-black text-amber-300 font-mono" id="kamai-weight-label">45.0 Quintals</span>
             </div>
-            <input type="range" id="kamai-weight-slider" min="5" max="150" step="1" value="45" oninput="calculateMandiKamai(this.value)" class="w-full accent-amber-400 cursor-pointer h-2 bg-slate-700 rounded-lg">
+            <input type="range" id="kamai-weight-slider" min="5" max="150" step="1" value="45"
+              oninput="calculateMandiKamai(this.value)"
+              class="w-full accent-amber-400 cursor-pointer h-2 bg-slate-700 rounded-lg">
             <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
               <span>5 Qtl (Mini trolley)</span>
               <span>75 Qtl</span>
@@ -486,32 +634,38 @@
 
             <div class="bg-emerald-950 p-3 rounded-xl border border-emerald-500 shadow-inner">
               <span class="text-[10px] text-amber-300 uppercase font-extrabold block">Net Direct in Bank (DBT)</span>
-              <span class="text-lg font-black text-amber-300 mt-0.5 block font-mono" id="kamai-net-val">₹ 1,02,375</span>
+              <span class="text-lg font-black text-amber-300 mt-0.5 block font-mono" id="kamai-net-val">₹
+                1,02,375</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- HERO TOKEN CARD WITH VOICE -->
-      <div class="bg-gradient-to-br from-emerald-800 via-emerald-900 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div
+        class="bg-gradient-to-br from-emerald-800 via-emerald-900 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
           <div>
-            <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 px-3 py-1 rounded-full text-xs font-bold text-emerald-200 mb-3">
+            <div
+              class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 px-3 py-1 rounded-full text-xs font-bold text-emerald-200 mb-3">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               <span>Live Mandi Queue</span>
             </div>
-            
+
             <div class="flex items-center gap-3">
               <span class="text-xs uppercase font-extrabold tracking-wider text-emerald-200">Your Queue Token</span>
-              
+
               <!-- VOICE BUTTON -->
-              <button type="button" onclick="speakFarmerStatus()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition shadow cursor-pointer active:scale-95" title="Speak Queue Status in Local Language">
+              <button type="button" onclick="speakFarmerStatus()"
+                class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition shadow cursor-pointer active:scale-95"
+                title="Speak Queue Status in Local Language">
                 <i data-lucide="volume-2" class="w-4 h-4 text-slate-950"></i>
                 <span>Listen (बोलून दाखवा)</span>
               </button>
             </div>
 
-            <div class="text-5xl sm:text-6xl font-black tracking-tight text-amber-300 mt-1 font-mono" id="f-token-val">#TKN-1042</div>
+            <div class="text-5xl sm:text-6xl font-black tracking-tight text-amber-300 mt-1 font-mono" id="f-token-val">
+              #TKN-1042</div>
             <p class="text-sm font-semibold text-emerald-100 mt-2 flex items-center gap-1.5" id="f-queue-ahead">
               <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i>
               <span>3 carts ahead of you</span>
@@ -525,7 +679,8 @@
               GATE CHECKED IN
             </div>
             <div class="text-xs text-emerald-300/80 mt-1" id="f-next-action-hint">Next: Quality / Moisture Assay</div>
-            <div id="f-exception-banner" class="hidden mt-3 p-2.5 bg-amber-500/20 border border-amber-400/50 rounded-xl text-[11px] text-amber-200">
+            <div id="f-exception-banner"
+              class="hidden mt-3 p-2.5 bg-amber-500/20 border border-amber-400/50 rounded-xl text-[11px] text-amber-200">
               ⚠️ In Sun-Drying Yard: Moisture high. Re-test scheduled in 4 hours.
             </div>
           </div>
@@ -535,7 +690,8 @@
 
       <!-- 7-STAGE PROGRESSION STEPPER -->
       <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
-        <h2 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-4 flex items-center justify-between">
+        <h2
+          class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-4 flex items-center justify-between">
           <span>Official MSP Procurement Progress</span>
           <span class="text-[11px] font-semibold text-emerald-700" id="stepper-counter-label">Stage 2 of 7</span>
         </h2>
@@ -549,16 +705,21 @@
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex flex-col items-center text-center">
           <div class="w-full flex justify-between items-center mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Digital Gate Pass</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-bold flex items-center gap-1">
+            <span
+              class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-bold flex items-center gap-1">
               <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Signed Pass
             </span>
           </div>
 
           <!-- Tap to Enlarge QR -->
-          <div onclick="openFullscreenPassModal()" class="p-3 bg-white border border-slate-300 rounded-2xl shadow-sm cursor-pointer hover:shadow-md transition group my-2 relative" title="Tap to Enlarge">
+          <div onclick="openFullscreenPassModal()"
+            class="p-3 bg-white border border-slate-300 rounded-2xl shadow-sm cursor-pointer hover:shadow-md transition group my-2 relative"
+            title="Tap to Enlarge">
             <div id="qrcode-container" class="flex justify-center items-center min-h-[130px]"></div>
-            <div class="absolute inset-0 bg-emerald-900/10 opacity-0 group-hover:opacity-100 rounded-2xl flex items-center justify-center transition">
-              <span class="bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1 shadow">
+            <div
+              class="absolute inset-0 bg-emerald-900/10 opacity-0 group-hover:opacity-100 rounded-2xl flex items-center justify-center transition">
+              <span
+                class="bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1 shadow">
                 <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Enlarge
               </span>
             </div>
@@ -569,7 +730,8 @@
 
           <!-- Reschedule Slot -->
           <div class="w-full mt-4 pt-3 border-t border-slate-100">
-            <button type="button" onclick="toggleSlotDrawer(true)" class="w-full min-h-[44px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold px-3 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
+            <button type="button" onclick="toggleSlotDrawer(true)"
+              class="w-full min-h-[44px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold px-3 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
               <i data-lucide="calendar" class="w-4 h-4 text-emerald-700"></i>
               <span>Reschedule Date & Time</span>
             </button>
@@ -577,7 +739,8 @@
         </div>
 
         <!-- Telemetry & Verification Card -->
-        <div class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-6">
+        <div
+          class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-6">
           <div>
             <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
               <h3 class="font-black text-slate-800 text-base flex items-center gap-2">
@@ -585,7 +748,8 @@
                 <span>Procurement Records & Quality</span>
               </h3>
 
-              <button type="button" onclick="openDisputeModal()" class="text-[11px] font-bold text-rose-700 hover:text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition cursor-pointer">
+              <button type="button" onclick="openDisputeModal()"
+                class="text-[11px] font-bold text-rose-700 hover:text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition cursor-pointer">
                 <i data-lucide="flag" class="w-3.5 h-3.5"></i>
                 <span>Appeal Quality Reading</span>
               </button>
@@ -596,7 +760,8 @@
                 <div class="text-[11px] text-slate-500 uppercase font-bold">Moisture Assay</div>
                 <div class="text-2xl font-black text-slate-900 mt-1" id="f-telemetry-moisture">11.4%</div>
                 <div class="text-xs font-bold mt-1 flex items-center gap-1" id="f-moisture-status-pill">
-                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span class="text-emerald-600">Passed (≤ 12.0%)</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span class="text-emerald-600">Passed
+                    (≤ 12.0%)</span>
                 </div>
               </div>
 
@@ -621,7 +786,8 @@
                 <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i>
                 <span>Bank Payout Status (Simulated DBT Bridge)</span>
               </span>
-              <span class="text-[11px] font-mono text-emerald-700 font-bold" id="dbt-status-label">Step 3 of 3: Bank Deposited</span>
+              <span class="text-[11px] font-mono text-emerald-700 font-bold" id="dbt-status-label">Step 3 of 3: Bank
+                Deposited</span>
             </div>
 
             <div class="grid grid-cols-3 gap-2 text-center text-xs">
@@ -644,9 +810,11 @@
           <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <span class="text-xs font-bold text-slate-800 block">Digital MSP Settlement Receipt</span>
-              <span class="text-xs text-slate-500" id="pdf-availability-msg">Available upon final PFMS settlement.</span>
+              <span class="text-xs text-slate-500" id="pdf-availability-msg">Available upon final PFMS
+                settlement.</span>
             </div>
-            <button type="button" id="btn-download-pdf-farmer" onclick="downloadDigitalReceiptPDF()" class="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white shadow-md cursor-pointer active:scale-95">
+            <button type="button" id="btn-download-pdf-farmer" onclick="downloadDigitalReceiptPDF()"
+              class="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white shadow-md cursor-pointer active:scale-95">
               <i data-lucide="file-text" class="w-4 h-4"></i>
               <span>Download Digital Sale PDF</span>
             </button>
@@ -663,23 +831,30 @@
     <div id="view-depot" class="hidden space-y-6">
 
       <!-- DEPOT HEADER & CLUSTER REROUTING ALERT -->
-      <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl border border-slate-800 flex flex-wrap justify-between items-center gap-4">
+      <div
+        class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl border border-slate-800 flex flex-wrap justify-between items-center gap-4">
         <div>
-          <span class="text-[11px] bg-slate-800 text-emerald-400 border border-slate-700 px-2.5 py-1 rounded-md font-mono font-bold" id="depot-staff-badge">STAFF-ID: OFF-PUN-084</span>
-          <h2 class="text-xl font-black text-white mt-2" id="depot-station-title">Depot Terminal: APMC Center Pune East</h2>
+          <span
+            class="text-[11px] bg-slate-800 text-emerald-400 border border-slate-700 px-2.5 py-1 rounded-md font-mono font-bold"
+            id="depot-staff-badge">STAFF-ID: OFF-PUN-084</span>
+          <h2 class="text-xl font-black text-white mt-2" id="depot-station-title">Depot Terminal: APMC Center Pune East
+          </h2>
           <p class="text-xs text-slate-400">Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="advanceStage(-1)" class="min-h-[44px] px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-700 transition cursor-pointer flex items-center gap-1.5">
+          <button type="button" onclick="advanceStage(-1)"
+            class="min-h-[44px] px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-700 transition cursor-pointer flex items-center gap-1.5">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
             <span>Step Back</span>
           </button>
-          <button type="button" onclick="advanceStage(1)" class="min-h-[44px] px-5 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-500 shadow-md transition flex items-center gap-2 cursor-pointer active:scale-95">
+          <button type="button" onclick="advanceStage(1)"
+            class="min-h-[44px] px-5 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-500 shadow-md transition flex items-center gap-2 cursor-pointer active:scale-95">
             <span>Advance State</span>
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
-          <button type="button" id="btn-download-pdf-depot" onclick="downloadDigitalReceiptPDF()" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow-md flex items-center gap-1.5 cursor-pointer transition">
+          <button type="button" id="btn-download-pdf-depot" onclick="downloadDigitalReceiptPDF()"
+            class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow-md flex items-center gap-1.5 cursor-pointer transition">
             <i data-lucide="file-down" class="w-4 h-4"></i>
             <span>Procurement PDF</span>
           </button>
@@ -687,18 +862,22 @@
       </div>
 
       <!-- MANDI CONGESTION LOAD BALANCER BANNER -->
-      <div class="bg-amber-50 border border-amber-300 p-4 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <div
+        class="bg-amber-50 border border-amber-300 p-4 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div class="flex items-center gap-3">
           <div class="p-2 bg-amber-500 text-slate-950 rounded-xl font-black text-xs">
             85% FULL
           </div>
           <div>
             <h4 class="text-xs font-black text-amber-950">Mandi Cluster Congestion Alert (Simulated Model)</h4>
-            <p class="text-xs text-amber-800">APMC Pune East yard approaching high capacity. Neighboring <strong>Hadapsar Grain Depot is at 28% capacity</strong>.</p>
+            <p class="text-xs text-amber-800">APMC Pune East yard approaching high capacity. Neighboring
+              <strong>Hadapsar Grain Depot is at 28% capacity</strong>.
+            </p>
           </div>
         </div>
 
-        <button type="button" onclick="rerouteIncomingQueue()" class="min-h-[40px] px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm">
+        <button type="button" onclick="rerouteIncomingQueue()"
+          class="min-h-[40px] px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm">
           <i data-lucide="shuffle" class="w-4 h-4"></i>
           <span>Reroute New Carts to Hadapsar</span>
         </button>
@@ -709,10 +888,12 @@
         <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
           <div class="flex justify-between items-center">
             <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Gate Check-In & Scanner</h3>
-            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">Camera Supported</span>
+            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">Camera
+              Supported</span>
           </div>
 
-          <button type="button" onclick="openCameraScanner('depot')" class="w-full min-h-[48px] bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+          <button type="button" onclick="openCameraScanner('depot')"
+            class="w-full min-h-[48px] bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
             <i data-lucide="scan-line" class="w-5 h-5"></i>
             <span>Open Mobile Camera QR Scanner</span>
           </button>
@@ -720,12 +901,15 @@
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Manual Pass / Signed Payload Input</label>
             <div class="flex gap-2">
-              <input type="text" id="officer-token-input" value="KS-PASS-2026-99381" class="border p-2.5 rounded-xl text-sm w-full font-mono">
-              <button type="button" onclick="simulateScan()" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 cursor-pointer">
+              <input type="text" id="officer-token-input" value="KS-PASS-2026-99381"
+                class="border p-2.5 rounded-xl text-sm w-full font-mono">
+              <button type="button" onclick="simulateScan()"
+                class="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 cursor-pointer">
                 <span>Verify</span>
               </button>
             </div>
-            <div id="gate-pass-sig-status" class="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500 font-semibold">
+            <div id="gate-pass-sig-status"
+              class="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500 font-semibold">
               <i data-lucide="shield" class="w-4 h-4"></i>
               <span>Scan or enter pass to verify server signature</span>
             </div>
@@ -740,22 +924,30 @@
                 <i data-lucide="camera" class="w-4 h-4 text-indigo-600"></i>
                 <span>AI Optical Grain Quality Scan (Simulation)</span>
               </span>
-              <button type="button" onclick="runAIGrainScan()" class="text-[10px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2 py-1 rounded-lg transition cursor-pointer">
+              <button type="button" onclick="runAIGrainScan()"
+                class="text-[10px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2 py-1 rounded-lg transition cursor-pointer">
                 Scan Tray Photo
               </button>
             </div>
-            <p class="text-[11px] text-indigo-900/80">Automated photo analysis detects broken grains, foreign matter, and assigns FAQ Grade automatically.</p>
-            <div id="ai-scan-results" class="hidden p-2.5 bg-white rounded-xl border border-indigo-100 text-[11px] font-mono text-slate-700 space-y-1">
-              <div class="flex justify-between"><span>Foreign Matter:</span> <strong class="text-emerald-700">0.6% (Passed)</strong></div>
-              <div class="flex justify-between"><span>Broken/Shriveled:</span> <strong class="text-emerald-700">1.8% (Allowed &lt; 4%)</strong></div>
-              <div class="flex justify-between border-t pt-1 font-bold text-indigo-900"><span>Certified Grade:</span> <span>Grade-A (FAQ Certified)</span></div>
+            <p class="text-[11px] text-indigo-900/80">Automated photo analysis detects broken grains, foreign matter,
+              and assigns FAQ Grade automatically.</p>
+            <div id="ai-scan-results"
+              class="hidden p-2.5 bg-white rounded-xl border border-indigo-100 text-[11px] font-mono text-slate-700 space-y-1">
+              <div class="flex justify-between"><span>Foreign Matter:</span> <strong class="text-emerald-700">0.6%
+                  (Passed)</strong></div>
+              <div class="flex justify-between"><span>Broken/Shriveled:</span> <strong class="text-emerald-700">1.8%
+                  (Allowed &lt; 4%)</strong></div>
+              <div class="flex justify-between border-t pt-1 font-bold text-indigo-900"><span>Certified Grade:</span>
+                <span>Grade-A (FAQ Certified)</span>
+              </div>
             </div>
           </div>
 
           <!-- IoT SENSOR SYNC / MANUAL ASSAY -->
           <div class="flex justify-between items-center">
             <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Quality & Moisture Assay</h3>
-            <button type="button" onclick="simulateIoTSensorFeed('moisture')" class="text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-300 px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-amber-100 cursor-pointer">
+            <button type="button" onclick="simulateIoTSensorFeed('moisture')"
+              class="text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-300 px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-amber-100 cursor-pointer">
               <i data-lucide="cpu" class="w-3 h-3 text-amber-700"></i>
               <span>Pull from IoT Meter (Simulation)</span>
             </button>
@@ -764,7 +956,8 @@
           <div class="space-y-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Moisture Level (%)</label>
-              <input type="number" id="officer-moisture" step="0.1" value="11.4" oninput="handleMoistureInput(this.value)" class="border p-2.5 rounded-xl text-sm w-full font-mono">
+              <input type="number" id="officer-moisture" step="0.1" value="11.4"
+                oninput="handleMoistureInput(this.value)" class="border p-2.5 rounded-xl text-sm w-full font-mono">
               <span class="text-[11px] text-slate-400">Tolerance threshold: ≤ 12.0% for MSP eligibility</span>
             </div>
 
@@ -776,10 +969,12 @@
               </div>
               <p class="text-[11px] text-amber-800">Choose operational procedure for this consignment:</p>
               <div class="grid grid-cols-2 gap-2 pt-1">
-                <button type="button" onclick="routeToDryingYard()" class="bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold py-2 px-2 rounded-lg transition text-center shadow-sm cursor-pointer">
+                <button type="button" onclick="routeToDryingYard()"
+                  class="bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold py-2 px-2 rounded-lg transition text-center shadow-sm cursor-pointer">
                   Route to Drying Yard (4h Re-test)
                 </button>
-                <button type="button" onclick="issueRejectionCertificate()" class="bg-rose-700 hover:bg-rose-800 text-white text-[11px] font-bold py-2 px-2 rounded-lg transition text-center shadow-sm cursor-pointer">
+                <button type="button" onclick="issueRejectionCertificate()"
+                  class="bg-rose-700 hover:bg-rose-800 text-white text-[11px] font-bold py-2 px-2 rounded-lg transition text-center shadow-sm cursor-pointer">
                   Issue MSP Rejection
                 </button>
               </div>
@@ -800,7 +995,8 @@
           <!-- WEIGHBRIDGE WITH IOT SYNC -->
           <div class="flex justify-between items-center">
             <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Weighbridge Data Entry</h3>
-            <button type="button" onclick="simulateIoTSensorFeed('scale')" class="text-[10px] font-bold bg-blue-50 text-blue-900 border border-blue-300 px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-blue-100 cursor-pointer">
+            <button type="button" onclick="simulateIoTSensorFeed('scale')"
+              class="text-[10px] font-bold bg-blue-50 text-blue-900 border border-blue-300 px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-blue-100 cursor-pointer">
               <i data-lucide="radio" class="w-3 h-3 text-blue-700"></i>
               <span>Poll Weigh Scale (Simulation)</span>
             </button>
@@ -809,11 +1005,13 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Gross Weight (kg)</label>
-              <input type="number" id="officer-gross" value="6120" onchange="calcNet()" class="border p-2.5 rounded-xl text-sm w-full font-mono">
+              <input type="number" id="officer-gross" value="6120" onchange="calcNet()"
+                class="border p-2.5 rounded-xl text-sm w-full font-mono">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Tare Weight (kg)</label>
-              <input type="number" id="officer-tare" value="1600" onchange="calcNet()" class="border p-2.5 rounded-xl text-sm w-full font-mono">
+              <input type="number" id="officer-tare" value="1600" onchange="calcNet()"
+                class="border p-2.5 rounded-xl text-sm w-full font-mono">
             </div>
           </div>
           <div class="p-3 bg-slate-50 rounded-xl text-xs flex justify-between font-bold">
@@ -821,7 +1019,8 @@
             <span class="text-slate-900" id="officer-net-display">4,520 kg (45.20 Qtl)</span>
           </div>
 
-          <button type="button" onclick="saveDepotTelemetry()" class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs shadow transition cursor-pointer flex items-center justify-center gap-1.5">
+          <button type="button" onclick="saveDepotTelemetry()"
+            class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs shadow transition cursor-pointer flex items-center justify-center gap-1.5">
             <i data-lucide="save" class="w-4 h-4"></i>
             <span>Save Telemetry to Procurement Record</span>
           </button>
@@ -852,7 +1051,8 @@
 
           <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
             <h3 class="font-black text-slate-800 text-sm uppercase tracking-wider mb-3">Auditable Activity Log</h3>
-            <div class="space-y-2 text-xs font-mono text-slate-600 max-h-48 overflow-y-auto" id="audit-log-container"></div>
+            <div class="space-y-2 text-xs font-mono text-slate-600 max-h-48 overflow-y-auto" id="audit-log-container">
+            </div>
           </div>
         </div>
 
@@ -864,11 +1064,13 @@
     <!-- VIEW 3: B2B AGRICULTURAL MARKETPLACE -->
     <!-- ========================================== -->
     <div id="view-market" class="hidden space-y-6">
-      
+
       <div class="bg-blue-50 border border-blue-200 p-5 rounded-3xl flex items-start gap-3">
         <i data-lucide="layers" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5"></i>
         <div class="text-xs text-blue-900 leading-relaxed font-medium">
-          <strong>Channel B Operational Boundary:</strong> The Open-Market B2B Agricultural Marketplace operates as an independent commercial platform. Bids, private buyer settlements, and cold-chain agreements are handled via commercial escrow and are strictly isolated from official MSP procurement records and PFMS DBT payments.
+          <strong>Channel B Operational Boundary:</strong> The Open-Market B2B Agricultural Marketplace operates as an
+          independent commercial platform. Bids, private buyer settlements, and cold-chain agreements are handled via
+          commercial escrow and are strictly isolated from official MSP procurement records and PFMS DBT payments.
         </div>
       </div>
 
@@ -877,66 +1079,81 @@
         <div class="lg:col-span-2 space-y-4">
           <div class="flex justify-between items-center">
             <h3 class="font-black text-slate-800 text-lg">Pre-Harvest & Spot Crop Yield Listings</h3>
-            <button type="button" onclick="openCameraScanner('b2b')" class="min-h-[44px] bg-slate-900 hover:bg-slate-800 text-white text-xs px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-sm transition cursor-pointer">
+            <button type="button" onclick="openCameraScanner('b2b')"
+              class="min-h-[44px] bg-slate-900 hover:bg-slate-800 text-white text-xs px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-sm transition cursor-pointer">
               <i data-lucide="camera" class="w-4 h-4"></i>
               <span>Scan Consignment QR</span>
             </button>
           </div>
 
           <!-- B2B Listing 1 -->
-          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div
+            class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-900 text-base">Organic Soybean (Certified NPOP)</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-bold">Ready in 14 Days</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-bold">Ready in
+                  14 Days</span>
               </div>
-              <p class="text-xs text-slate-500 mt-1">Volume: 120 Metric Tons • Moisture Est: ≤10% • Location: Nashik Belt</p>
-              
+              <p class="text-xs text-slate-500 mt-1">Volume: 120 Metric Tons • Moisture Est: ≤10% • Location: Nashik
+                Belt</p>
+
               <!-- 4. QUALITY LAB CERTIFICATE PILL -->
               <div class="mt-2 flex items-center gap-2">
-                <span class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
                   <i data-lucide="file-check" class="w-3 h-3 text-emerald-600"></i> FSSAI Lab Tested (Report #LAB-992)
                 </span>
-                <span class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
                   Protein: 38.4%
                 </span>
               </div>
 
               <div class="flex items-center gap-4 mt-2 text-xs">
                 <span class="text-slate-600">Base Ask: <strong>₹ 4,800/Qtl</strong></span>
-                <span class="text-indigo-600 font-bold">Top Bid: <strong id="soybean-bid-val">₹ 5,120/Qtl</strong> (<span id="soybean-bidder">AgroFoods Corp</span>)</span>
+                <span class="text-indigo-600 font-bold">Top Bid: <strong id="soybean-bid-val">₹ 5,120/Qtl</strong>
+                  (<span id="soybean-bidder">AgroFoods Corp</span>)</span>
               </div>
             </div>
-            <button type="button" onclick="placeMarketBid('Soybean', 5150)" class="min-h-[44px] bg-indigo-600 text-white text-xs px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 transition w-full md:w-auto cursor-pointer shadow-sm active:scale-95">
+            <button type="button" onclick="placeMarketBid('Soybean', 5150)"
+              class="min-h-[44px] bg-indigo-600 text-white text-xs px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 transition w-full md:w-auto cursor-pointer shadow-sm active:scale-95">
               <span>Place Higher Bid (₹ 5,150)</span>
             </button>
           </div>
 
           <!-- B2B Listing 2 -->
-          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div
+            class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-900 text-base">Basmati Rice (Pusa 1121)</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-800 font-bold">Spot Harvest</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-800 font-bold">Spot
+                  Harvest</span>
               </div>
-              <p class="text-xs text-slate-500 mt-1">Volume: 80 Metric Tons • Moisture Est: ≤11.5% • Location: Karnal</p>
-              
+              <p class="text-xs text-slate-500 mt-1">Volume: 80 Metric Tons • Moisture Est: ≤11.5% • Location: Karnal
+              </p>
+
               <!-- QUALITY LAB CERTIFICATE PILL -->
               <div class="mt-2 flex items-center gap-2">
-                <span class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
                   <i data-lucide="file-check" class="w-3 h-3 text-emerald-600"></i> Export Quality Certified (Grade-1)
                 </span>
-                <span class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
                   Grain Length: 8.3mm
                 </span>
               </div>
 
               <div class="flex items-center gap-4 mt-2 text-xs">
                 <span class="text-slate-600">Base Ask: <strong>₹ 3,900/Qtl</strong></span>
-                <span class="text-indigo-600 font-bold">Top Bid: <strong id="basmati-bid-val">₹ 4,050/Qtl</strong> (<span id="basmati-bidder">Global Exporters</span>)</span>
+                <span class="text-indigo-600 font-bold">Top Bid: <strong id="basmati-bid-val">₹ 4,050/Qtl</strong>
+                  (<span id="basmati-bidder">Global Exporters</span>)</span>
               </div>
             </div>
-            <button type="button" onclick="placeMarketBid('Basmati', 4100)" class="min-h-[44px] bg-indigo-600 text-white text-xs px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 transition w-full md:w-auto cursor-pointer shadow-sm active:scale-95">
+            <button type="button" onclick="placeMarketBid('Basmati', 4100)"
+              class="min-h-[44px] bg-indigo-600 text-white text-xs px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 transition w-full md:w-auto cursor-pointer shadow-sm active:scale-95">
               <span>Place Higher Bid (₹ 4,100)</span>
             </button>
           </div>
@@ -983,7 +1200,8 @@
           </div>
 
           <div class="pt-2">
-            <button type="button" id="btn-download-pdf-b2b" onclick="downloadDigitalReceiptPDF()" class="w-full min-h-[48px] py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-indigo-700 hover:bg-indigo-600 text-white shadow-md cursor-pointer active:scale-95">
+            <button type="button" id="btn-download-pdf-b2b" onclick="downloadDigitalReceiptPDF()"
+              class="w-full min-h-[48px] py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-indigo-700 hover:bg-indigo-600 text-white shadow-md cursor-pointer active:scale-95">
               <i data-lucide="receipt" class="w-4 h-4"></i>
               <span>Download B2B Tax Invoice (PDF)</span>
             </button>
@@ -1008,30 +1226,39 @@
   <!-- ============================================================== -->
 
   <!-- MODAL 1: FULLSCREEN OPTICAL PASS -->
-  <div id="fullscreen-pass-modal" onclick="handleModalBackdropClick(event, 'fullscreen-pass-modal')" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 backdrop-blur-sm">
-    <div class="max-w-sm w-full bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-2xl relative" onclick="event.stopPropagation()">
-      <button type="button" onclick="closeFullscreenPassModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-1 cursor-pointer">
+  <div id="fullscreen-pass-modal" onclick="handleModalBackdropClick(event, 'fullscreen-pass-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 backdrop-blur-sm">
+    <div class="max-w-sm w-full bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-2xl relative"
+      onclick="event.stopPropagation()">
+      <button type="button" onclick="closeFullscreenPassModal()"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-1 cursor-pointer">
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">Digital Gate Pass</span>
+      <span
+        class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">Digital
+        Gate Pass</span>
       <h3 class="text-lg font-black text-slate-900 mb-1" id="fs-crop-name">Wheat (Sharbati)</h3>
       <p class="text-xs text-slate-500 mb-4" id="fs-token-badge">Token #TKN-1042</p>
 
-      <div class="p-4 bg-white border-2 border-emerald-600 rounded-2xl shadow-inner mb-4 inline-block" id="fullscreen-qrcode-container"></div>
+      <div class="p-4 bg-white border-2 border-emerald-600 rounded-2xl shadow-inner mb-4 inline-block"
+        id="fullscreen-qrcode-container"></div>
 
       <p class="text-xs font-mono font-bold text-slate-800" id="fs-pass-id">KS-PASS-2026-99381</p>
       <p class="text-[11px] text-slate-500 mt-2">Hold your screen directly in front of the Depot Optical Scanner.</p>
 
-      <button type="button" onclick="closeFullscreenPassModal()" class="mt-5 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-xs transition cursor-pointer">
+      <button type="button" onclick="closeFullscreenPassModal()"
+        class="mt-5 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-xs transition cursor-pointer">
         Close Pass
       </button>
     </div>
   </div>
 
   <!-- MODAL 2: CAMERA SCANNER -->
-  <div id="camera-scanner-modal" onclick="handleModalBackdropClick(event, 'camera-scanner-modal')" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col" onclick="event.stopPropagation()">
+  <div id="camera-scanner-modal" onclick="handleModalBackdropClick(event, 'camera-scanner-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+      onclick="event.stopPropagation()">
       <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
         <div class="flex items-center gap-2">
           <i data-lucide="scan" class="w-5 h-5 text-emerald-400"></i>
@@ -1043,7 +1270,8 @@
       </div>
 
       <div class="p-6 bg-slate-950 flex flex-col items-center justify-center">
-        <div class="relative w-64 h-64 bg-black rounded-2xl overflow-hidden border-2 border-emerald-500/60 shadow-inner flex items-center justify-center">
+        <div
+          class="relative w-64 h-64 bg-black rounded-2xl overflow-hidden border-2 border-emerald-500/60 shadow-inner flex items-center justify-center">
           <div id="scanner-reader" class="w-full h-full"></div>
           <div class="scanner-laser pointer-events-none"></div>
         </div>
@@ -1053,11 +1281,14 @@
         </p>
 
         <div class="mt-5 w-full flex flex-col gap-2">
-          <button type="button" onclick="simulateCameraScanDetected(generateSignedPayload(appState.passId, appState.token))" class="w-full min-h-[44px] py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
+          <button type="button"
+            onclick="simulateCameraScanDetected(generateSignedPayload(appState.passId, appState.token))"
+            class="w-full min-h-[44px] py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
             <i data-lucide="check-circle" class="w-4 h-4"></i>
             <span>Scan Current Active Pass (Signed Bypass)</span>
           </button>
-          <button type="button" onclick="closeCameraScanner()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" onclick="closeCameraScanner()"
+            class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition cursor-pointer">
             <span>Cancel</span>
           </button>
         </div>
@@ -1066,14 +1297,19 @@
   </div>
 
   <!-- MODAL 3: SLOT BOOKING DRAWER -->
-  <div id="slot-drawer-modal" onclick="handleModalBackdropClick(event, 'slot-drawer-modal')" class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end backdrop-blur-xs">
-    <div class="w-full max-w-md bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+  <div id="slot-drawer-modal" onclick="handleModalBackdropClick(event, 'slot-drawer-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+      onclick="event.stopPropagation()">
       <div>
         <div class="flex justify-between items-center pb-4 border-b">
           <h3 class="font-black text-slate-800 text-base">Book / Reschedule MSP Depot Slot</h3>
-          <button type="button" onclick="toggleSlotDrawer(false)" class="text-slate-400 hover:text-slate-900 cursor-pointer p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button type="button" onclick="toggleSlotDrawer(false)"
+            class="text-slate-400 hover:text-slate-900 cursor-pointer p-1"><i data-lucide="x"
+              class="w-5 h-5"></i></button>
         </div>
-        <p class="text-xs text-slate-500 my-4">Select an authorized procurement center with capacity to prevent congestion and delays.</p>
+        <p class="text-xs text-slate-500 my-4">Select an authorized procurement center with capacity to prevent
+          congestion and delays.</p>
 
         <form id="slot-booking-form" onsubmit="event.preventDefault(); handleBookSlot();" class="space-y-4">
           <div>
@@ -1087,7 +1323,8 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Slot Date</label>
-            <input type="date" id="book-date" value="2026-10-18" class="w-full text-sm border-slate-300 rounded-xl p-3 border bg-white font-medium">
+            <input type="date" id="book-date" value="2026-10-18"
+              class="w-full text-sm border-slate-300 rounded-xl p-3 border bg-white font-medium">
           </div>
 
           <div>
@@ -1095,56 +1332,68 @@
               <span>Time Window & Congestion</span>
               <span class="text-[10px] text-emerald-700 font-semibold">Live Quota Balancing</span>
             </label>
-            
+
             <div class="space-y-2 text-xs" id="slot-quota-options">
-              <label class="flex items-center justify-between p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 cursor-pointer hover:bg-emerald-100 transition">
+              <label
+                class="flex items-center justify-between p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 cursor-pointer hover:bg-emerald-100 transition">
                 <div class="flex items-center gap-2">
-                  <input type="radio" name="selected_slot" value="08:00 AM - 10:00 AM" checked class="text-emerald-600 focus:ring-emerald-500">
+                  <input type="radio" name="selected_slot" value="08:00 AM - 10:00 AM" checked
+                    class="text-emerald-600 focus:ring-emerald-500">
                   <span class="font-bold text-slate-800">08:00 AM – 10:00 AM</span>
                 </div>
                 <div class="text-right">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-200 text-emerald-900 font-bold">🟢 Light (24/80)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-200 text-emerald-900 font-bold">🟢 Light
+                    (24/80)</span>
                   <span class="block text-[10px] text-slate-500 font-medium">~5 min wait</span>
                 </div>
               </label>
 
-              <label class="flex items-center justify-between p-3 rounded-xl border border-rose-300 bg-rose-50/70 cursor-pointer hover:bg-rose-100 transition">
+              <label
+                class="flex items-center justify-between p-3 rounded-xl border border-rose-300 bg-rose-50/70 cursor-pointer hover:bg-rose-100 transition">
                 <div class="flex items-center gap-2">
-                  <input type="radio" name="selected_slot" value="10:00 AM - 12:00 PM" class="text-rose-600 focus:ring-rose-500">
+                  <input type="radio" name="selected_slot" value="10:00 AM - 12:00 PM"
+                    class="text-rose-600 focus:ring-rose-500">
                   <span class="font-bold text-slate-800">10:00 AM – 12:00 PM</span>
                 </div>
                 <div class="text-right">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-200 text-rose-900 font-bold">🔴 High Congestion (78/80)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-200 text-rose-900 font-bold">🔴 High
+                    Congestion (78/80)</span>
                   <span class="block text-[10px] text-rose-700 font-semibold">+45 min delay</span>
                 </div>
               </label>
             </div>
           </div>
 
-          <button type="submit" class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm transition shadow mt-4 cursor-pointer">
+          <button type="submit"
+            class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm transition shadow mt-4 cursor-pointer">
             <span>Confirm Booking & Regenerate Pass</span>
           </button>
         </form>
       </div>
 
-      <button type="button" onclick="toggleSlotDrawer(false)" class="w-full py-3 text-xs text-slate-500 font-bold hover:text-slate-800 mt-4 cursor-pointer">
+      <button type="button" onclick="toggleSlotDrawer(false)"
+        class="w-full py-3 text-xs text-slate-500 font-bold hover:text-slate-800 mt-4 cursor-pointer">
         Close Drawer
       </button>
     </div>
   </div>
 
   <!-- MODAL 4: ALERTS DRAWER -->
-  <div id="alert-drawer-modal" onclick="handleModalBackdropClick(event, 'alert-drawer-modal')" class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end backdrop-blur-xs">
-    <div class="w-full max-w-md bg-slate-900 text-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+  <div id="alert-drawer-modal" onclick="handleModalBackdropClick(event, 'alert-drawer-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end backdrop-blur-xs">
+    <div
+      class="w-full max-w-md bg-slate-900 text-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+      onclick="event.stopPropagation()">
       <div>
         <div class="flex justify-between items-center pb-4 border-b border-slate-800">
           <div class="flex items-center gap-2">
             <i data-lucide="message-square" class="w-5 h-5 text-emerald-400"></i>
             <h3 class="font-black text-white text-base">Live SMS & WhatsApp Feeds</h3>
           </div>
-          <button type="button" onclick="toggleAlertDrawer(false)" class="text-slate-400 hover:text-white cursor-pointer p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button type="button" onclick="toggleAlertDrawer(false)"
+            class="text-slate-400 hover:text-white cursor-pointer p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-        
+
         <p class="text-xs text-slate-400 my-3">
           Simulated telecom gateway for rural APMC connectivity.
         </p>
@@ -1153,7 +1402,8 @@
       </div>
 
       <div class="pt-4 border-t border-slate-800">
-        <button type="button" onclick="toggleAlertDrawer(false)" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition cursor-pointer">
+        <button type="button" onclick="toggleAlertDrawer(false)"
+          class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition cursor-pointer">
           Close Notifications Drawer
         </button>
       </div>
@@ -1161,25 +1411,29 @@
   </div>
 
   <!-- MODAL 5: DISPUTE APPEAL MODAL -->
-  <div id="dispute-modal" onclick="handleModalBackdropClick(event, 'dispute-modal')" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
+  <div id="dispute-modal" onclick="handleModalBackdropClick(event, 'dispute-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
     <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl p-6" onclick="event.stopPropagation()">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200">
         <div class="flex items-center gap-2 text-rose-700 font-black">
           <i data-lucide="shield-alert" class="w-5 h-5"></i>
           <span>Official Quality Assay Dispute</span>
         </div>
-        <button type="button" onclick="closeDisputeModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeDisputeModal()" class="text-slate-400 hover:text-slate-700"><i
+            data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <p class="text-xs text-slate-600 mt-3">
-        Farmers can contest moisture readings or grading by requesting a verified 2nd-sample audit by the District Mandi Secretary.
+        Farmers can contest moisture readings or grading by requesting a verified 2nd-sample audit by the District Mandi
+        Secretary.
       </p>
 
       <form onsubmit="event.preventDefault(); submitDisputeAppeal();" class="mt-4 space-y-3 text-xs">
         <div>
           <label class="block font-bold text-slate-700 mb-1">Reason for Dispute</label>
           <select id="dispute-reason" class="w-full border p-2.5 rounded-xl bg-white font-medium">
-            <option value="Moisture Sensor Miscalibration">Moisture Sensor Discrepancy (Calibrated test differs)</option>
+            <option value="Moisture Sensor Miscalibration">Moisture Sensor Discrepancy (Calibrated test differs)
+            </option>
             <option value="Foreign Matter Misclassification">Grain Grade Classification Disputed</option>
             <option value="Weighbridge Zero Error">Weighbridge Tare / Zero Error</option>
           </select>
@@ -1187,10 +1441,12 @@
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">Farmer Contact Phone</label>
-          <input type="text" id="dispute-phone" value="+91 98220 11928" class="w-full border p-2.5 rounded-xl font-mono">
+          <input type="text" id="dispute-phone" value="+91 98220 11928"
+            class="w-full border p-2.5 rounded-xl font-mono">
         </div>
 
-        <button type="submit" class="w-full py-3 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-xl text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5 mt-2">
+        <button type="submit"
+          class="w-full py-3 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-xl text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5 mt-2">
           <i data-lucide="send" class="w-4 h-4"></i>
           <span>Submit Formal Redressal Appeal</span>
         </button>
@@ -1201,14 +1457,18 @@
   <!-- HIDDEN TEMPLATE: OFFICIAL DIGITAL SALE RECEIPT FOR PDF -->
   <div id="pdf-receipt-template" class="hidden">
     <div style="font-family: sans-serif; padding: 30px; color: #1e293b; max-width: 750px; background: #ffffff;">
-      <div style="border-bottom: 2px solid #065f46; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <div
+        style="border-bottom: 2px solid #065f46; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
         <div>
           <h1 style="color: #065f46; margin: 0; font-size: 24px; font-weight: bold;">KisanSetu</h1>
-          <p style="margin: 2px 0 0 0; font-size: 11px; color: #64748b;">Ministry of Consumer Affairs, Food & Public Distribution</p>
-          <p style="margin: 2px 0 0 0; font-size: 11px; color: #64748b;">Official MSP Direct Procurement & Tax Settlement Voucher</p>
+          <p style="margin: 2px 0 0 0; font-size: 11px; color: #64748b;">Ministry of Consumer Affairs, Food & Public
+            Distribution</p>
+          <p style="margin: 2px 0 0 0; font-size: 11px; color: #64748b;">Official MSP Direct Procurement & Tax
+            Settlement Voucher</p>
         </div>
         <div style="text-align: right;">
-          <p style="margin: 0; font-size: 12px; font-weight: bold; color: #0f172a;" id="pdf-receipt-no">REC-2026-883921</p>
+          <p style="margin: 0; font-size: 12px; font-weight: bold; color: #0f172a;" id="pdf-receipt-no">REC-2026-883921
+          </p>
           <p style="margin: 2px 0 0 0; font-size: 10px; color: #64748b;" id="pdf-receipt-date">Date: 18-Oct-2026</p>
         </div>
       </div>
@@ -1222,8 +1482,10 @@
         </div>
         <div style="width: 48%; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
           <p style="font-weight: bold; margin: 0 0 6px 0; color: #065f46; font-size: 13px;">BUYER / DEPOT DETAILS</p>
-          <p style="margin: 3px 0;"><strong>Procurement Center:</strong> <span id="pdf-center-name">APMC Depot Pune East</span></p>
-          <p style="margin: 3px 0;"><strong>Authorized Officer:</strong> <span id="pdf-officer-id">OFF-PUN-084</span></p>
+          <p style="margin: 3px 0;"><strong>Procurement Center:</strong> <span id="pdf-center-name">APMC Depot Pune
+              East</span></p>
+          <p style="margin: 3px 0;"><strong>Authorized Officer:</strong> <span id="pdf-officer-id">OFF-PUN-084</span>
+          </p>
           <p style="margin: 3px 0;"><strong>Gate Pass ID:</strong> <span id="pdf-pass-id">KS-PASS-2026-99381</span></p>
         </div>
       </div>
@@ -1244,7 +1506,8 @@
             <td style="padding: 8px; border: 1px solid #cbd5e1;" id="pdf-moisture-val">11.4% (Grade-A)</td>
             <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: right;" id="pdf-qtl-val">45.20</td>
             <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: right;">₹ 2,275</td>
-            <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold;" id="pdf-total-val">₹ 1,02,830</td>
+            <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold;"
+              id="pdf-total-val">₹ 1,02,830</td>
           </tr>
         </tbody>
       </table>
@@ -1255,7 +1518,8 @@
             <span>Gross Procurement Value:</span>
             <span id="pdf-gross-subtotal">₹ 1,02,830</span>
           </div>
-          <div style="display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid #cbd5e1; margin-top: 4px; font-weight: bold; font-size: 14px; color: #065f46;">
+          <div
+            style="display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid #cbd5e1; margin-top: 4px; font-weight: bold; font-size: 14px; color: #065f46;">
             <span>Final Settlement Disbursed:</span>
             <span id="pdf-final-total">₹ 1,02,830</span>
           </div>
@@ -1519,10 +1783,9 @@
       const container = document.getElementById("toast-container");
       if (!container) return;
       const toast = document.createElement("div");
-      toast.className = `p-4 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-bold text-white pointer-events-auto animate-toast border ${
-        type === 'success' ? 'bg-emerald-800 border-emerald-600' : 
+      toast.className = `p-4 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-bold text-white pointer-events-auto animate-toast border ${type === 'success' ? 'bg-emerald-800 border-emerald-600' :
         (type === 'info' ? 'bg-slate-900 border-slate-700' : 'bg-rose-800 border-rose-600')
-      }`;
+        }`;
       const icon = type === 'success' ? 'check-circle-2' : (type === 'info' ? 'info' : 'alert-circle');
       toast.innerHTML = `<i data-lucide="${icon}" class="w-5 h-5 flex-shrink-0"></i><span>${message}</span>`;
       container.appendChild(toast);
@@ -1764,7 +2027,7 @@
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M
           });
-        } catch(e) {
+        } catch (e) {
           qrContainer.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-900 rounded font-mono text-xs">${appState.passId}</div>`;
         }
       }
@@ -2146,9 +2409,9 @@
             { facingMode: "environment" },
             { fps: 10, qrbox: 220 },
             (decoded) => handleSuccessfulScan(decoded),
-            () => {}
-          ).catch(() => {});
-        } catch(e) {}
+            () => { }
+          ).catch(() => { });
+        } catch (e) { }
       }
       if (window.lucide) lucide.createIcons();
     }
@@ -2156,7 +2419,7 @@
     function closeCameraScanner() {
       document.getElementById("camera-scanner-modal").classList.add("hidden");
       if (html5QrScannerInstance) {
-        try { html5QrScannerInstance.stop(); } catch(e) {}
+        try { html5QrScannerInstance.stop(); } catch (e) { }
       }
     }
 
@@ -2192,7 +2455,7 @@
       }
     }
 
-    
+
     const I18N_DICTIONARY = {
       en: {
         "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal": "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal",
@@ -3037,5 +3300,19 @@
       }
     }
   </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(registration => {
+            console.log('KisanSetu Service Worker registered:', registration.scope);
+          })
+          .catch(error => {
+            console.error('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
 </body>
+
 </html>

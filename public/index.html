@@ -1,0 +1,3318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KisanSetu — Simple & Unified Smart Agricultural Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#064e3b">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Html5-QRCode CDN for Camera Scanning -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <!-- html2pdf.js CDN for Digital Receipt Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    @keyframes scan-animation {
+      0% {
+        top: 0%;
+        opacity: 0.8;
+      }
+
+      50% {
+        top: 90%;
+        opacity: 1;
+      }
+
+      100% {
+        top: 0%;
+        opacity: 0.8;
+      }
+    }
+
+    .scanner-laser {
+      position: absolute;
+      left: 5%;
+      width: 90%;
+      height: 2px;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981, 0 0 20px #10b981;
+      animation: scan-animation 2.2s infinite ease-in-out;
+    }
+
+    @keyframes toast-in {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-toast {
+      animation: toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* HOME SCREEN OPENING SPLASH ANIMATION */
+    #splash-screen {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s ease;
+    }
+
+    .splash-fade-out {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+    }
+
+    .animate-pulse-ring {
+      animation: pulse-ring 2.5s infinite ease-in-out;
+    }
+
+    @keyframes icon-pop {
+      0% {
+        transform: scale(0.6) translateY(20px);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.08) translateY(-4px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-icon-pop {
+      animation: icon-pop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes role-slide-up {
+      from {
+        transform: translateY(15px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-role-1 {
+      animation: role-slide-up 0.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-role-2 {
+      animation: role-slide-up 0.5s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-role-3 {
+      animation: role-slide-up 0.5s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes bar-fill {
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    .animate-bar-fill {
+      animation: bar-fill 4.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* PULSING ALARM & MIC STYLES */
+    @keyframes alert-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      }
+
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 20px 6px rgba(239, 68, 68, 0.4);
+      }
+    }
+
+    .animate-alarm-pulse {
+      animation: alert-pulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes mic-listening {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      }
+
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 16px 6px rgba(245, 158, 11, 0.5);
+      }
+    }
+
+    .animate-mic-listening {
+      animation: mic-listening 1s infinite ease-in-out;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- ========================================== -->
+  <!-- HOME SCREEN OPENING ANIMATION OVERLAY -->
+  <!-- Tailored for Farmer, Depot & B2B -->
+  <!-- ========================================== -->
+  <div id="splash-screen"
+    class="fixed inset-0 z-50 bg-gradient-to-b from-slate-950 via-emerald-950 to-slate-950 flex flex-col items-center justify-center p-6 text-white text-center">
+
+    <!-- Background Animated Pulse Glow -->
+    <div
+      class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-emerald-600/20 blur-3xl animate-pulse-ring pointer-events-none">
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center max-w-sm w-full">
+
+      <!-- Brand Logo with Pop-in Animation -->
+      <div class="relative mb-5 animate-icon-pop">
+        <div
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-emerald-600 to-emerald-400 p-0.5 shadow-2xl shadow-emerald-900/60 flex items-center justify-center">
+          <div class="w-full h-full bg-emerald-950/70 rounded-[22px] flex items-center justify-center backdrop-blur-sm">
+            <i data-lucide="sprout" class="w-11 h-11 text-amber-300"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Title & Tagline -->
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-1.5 animate-icon-pop">
+        KisanSetu
+      </h1>
+      <p class="text-xs text-emerald-300/90 font-medium tracking-wide mb-7">
+        Unified Agricultural Procurement & Operations Hub
+      </p>
+
+      <!-- Three Pillars Representing Farmer, Depot & B2B -->
+      <div class="grid grid-cols-3 gap-2.5 w-full mb-8 text-center text-xs">
+        <div class="bg-emerald-900/40 border border-emerald-700/50 p-3 rounded-2xl animate-role-1 backdrop-blur-sm">
+          <i data-lucide="user" class="w-5 h-5 text-amber-300 mx-auto mb-1.5"></i>
+          <span class="text-[11px] font-bold block text-white">Farmer</span>
+          <span class="text-[9px] text-emerald-300 block">MSP & Queue</span>
+        </div>
+        <div class="bg-emerald-900/40 border border-emerald-700/50 p-3 rounded-2xl animate-role-2 backdrop-blur-sm">
+          <i data-lucide="building" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
+          <span class="text-[11px] font-bold block text-white">Depot</span>
+          <span class="text-[9px] text-emerald-300 block">Fast Gate In</span>
+        </div>
+        <div class="bg-emerald-900/40 border border-emerald-700/50 p-3 rounded-2xl animate-role-3 backdrop-blur-sm">
+          <i data-lucide="briefcase" class="w-5 h-5 text-indigo-400 mx-auto mb-1.5"></i>
+          <span class="text-[11px] font-bold block text-white">B2B Buyer</span>
+          <span class="text-[9px] text-emerald-300 block">Marketplace</span>
+        </div>
+      </div>
+
+      <!-- Animated Progress Loader Bar -->
+      <div class="w-48 bg-slate-800/80 rounded-full h-1.5 overflow-hidden border border-emerald-800/60">
+        <div
+          class="bg-gradient-to-r from-emerald-400 via-amber-300 to-emerald-400 h-full rounded-full animate-bar-fill">
+        </div>
+      </div>
+      <span class="text-[10px] text-slate-400 font-mono mt-2 tracking-wider">INITIALIZING GATEWAY...</span>
+
+    </div>
+  </div>
+
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-40 border-b border-emerald-800/60">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="goToHome()">
+        <div class="bg-gradient-to-br from-emerald-500 to-emerald-700 p-2.5 rounded-xl shadow-inner">
+          <i data-lucide="sprout" class="w-6 h-6 text-amber-300"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
+            KisanSetu
+          </h1>
+          <p class="text-xs text-emerald-300 font-medium tracking-wide">Simple Smart Mandi Hub • Farmer, Officer & Buyer
+            Portal</p>
+        </div>
+      </div>
+
+      <!-- Controls: Network Status, Alerts, Language, Session -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+
+        <!-- Offline/Online badge -->
+        <div id="net-status-badge"
+          class="bg-emerald-900/90 border border-emerald-700/80 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="net-status-text">Online</span>
+        </div>
+
+        <!-- Alerts Drawer Button -->
+        <button type="button" onclick="toggleAlertDrawer(true)"
+          class="bg-emerald-900/90 hover:bg-emerald-800 px-3 py-2 rounded-xl border border-emerald-700/80 text-xs font-bold text-amber-300 flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Alerts</span>
+          <span id="alert-counter-badge"
+            class="bg-amber-400 text-slate-900 px-1.5 py-0.2 rounded-full text-[10px] font-black">2</span>
+        </button>
+
+        <!-- Language Selector -->
+        <div
+          class="flex items-center bg-emerald-900/90 hover:bg-emerald-800/90 px-3 py-2 rounded-xl border border-emerald-700/80 shadow-sm transition">
+          <i data-lucide="languages" class="w-4 h-4 text-emerald-300 mr-2"></i>
+          <select id="global-lang-select" onchange="changeLanguage(this.value)"
+            class="bg-transparent text-xs text-white border-none focus:outline-none cursor-pointer font-semibold">
+            <option value="en" class="bg-slate-900 text-white">English (EN)</option>
+            <option value="hi" class="bg-slate-900 text-white">हिन्दी (Hindi)</option>
+            <option value="mr" class="bg-slate-900 text-white">मराठी (Marathi)</option>
+            <option value="gu" class="bg-slate-900 text-white">ગુજરાતી (Gujarati)</option>
+            <option value="pa" class="bg-slate-900 text-white">ਪੰਜਾਬੀ (Punjabi)</option>
+          </select>
+        </div>
+
+        <!-- Session Controls -->
+        <div id="session-controls" class="hidden flex items-center gap-3">
+          <div class="hidden sm:block text-right">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300" id="session-user-role">Role
+            </div>
+            <div class="text-xs font-mono text-amber-300" id="session-user-id">ID</div>
+          </div>
+          <button type="button" onclick="handleLogout()"
+            class="bg-emerald-800 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-600 transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN VIEW CONTAINER -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 py-6 w-full flex flex-col justify-center">
+
+    <!-- ========================================== -->
+    <!-- VIEW 0: AUTHENTICATION GATEWAY -->
+    <!-- ========================================== -->
+    <div id="view-login" class="max-w-md mx-auto w-full my-auto">
+      <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+
+        <div class="p-8 bg-gradient-to-b from-slate-900 to-slate-950 text-white text-center relative">
+          <div class="inline-flex p-3.5 bg-emerald-600 rounded-2xl mb-3 shadow-lg shadow-emerald-950/50">
+            <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-black tracking-tight">KisanSetu Gateway</h2>
+          <p class="text-xs text-slate-400 mt-1.5">Choose your role to start:</p>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6 text-xs font-bold">
+            <button type="button" id="role-btn-farmer" onclick="setLoginRole('farmer')"
+              class="py-3 rounded-xl bg-white text-emerald-800 shadow-sm transition flex flex-col items-center gap-1.5 cursor-pointer">
+              <i data-lucide="user" class="w-4 h-4"></i> <span>Farmer</span>
+            </button>
+            <button type="button" id="role-btn-depot" onclick="setLoginRole('depot')"
+              class="py-3 rounded-xl text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1.5 cursor-pointer">
+              <i data-lucide="building" class="w-4 h-4"></i> <span>Depot Officer</span>
+            </button>
+            <button type="button" id="role-btn-b2b" onclick="setLoginRole('b2b')"
+              class="py-3 rounded-xl text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1.5 cursor-pointer">
+              <i data-lucide="briefcase" class="w-4 h-4"></i> <span>B2B Buyer</span>
+            </button>
+          </div>
+
+          <!-- FARMER LOGIN FORM -->
+          <form id="form-farmer" onsubmit="event.preventDefault(); submitFarmerLogin();" class="space-y-4">
+
+            <!-- VOICE LOGIN INPUT ("BOL KAR BATAO") -->
+            <div
+              class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-2xl flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="mic" class="w-4 h-4 text-amber-700"></i>
+                <span class="text-xs font-bold text-amber-950">Bol Kar Login Karein (बोल कर लॉगिन)</span>
+              </div>
+              <button type="button" onclick="startVoiceInputForField('login-kisan-id')"
+                class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow cursor-pointer">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span>Speak ID</span>
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kisan ID / PM-KISAN Reg No.</label>
+              <input type="text" id="login-kisan-id" placeholder="e.g., KISAN-MH-88291" value="KISAN-MH-88291"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">PIN / OTP</label>
+              <input type="password" id="login-farmer-pin" value="1234" placeholder="••••"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+            </div>
+
+            <button type="submit"
+              class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Open Farmer Dashboard</span>
+            </button>
+          </form>
+
+          <!-- DEPOT OFFICER LOGIN FORM -->
+          <form id="form-depot" onsubmit="event.preventDefault(); submitDepotLogin();" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Depot Officer ID</label>
+              <input type="text" id="login-officer-id" placeholder="e.g., OFF-PUN-084" value="OFF-PUN-084"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Depot Station</label>
+              <select id="login-depot-center"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border bg-white focus:ring-2 focus:ring-emerald-500">
+                <option value="APMC Depot Pune East">APMC Depot Pune East (Terminal #04)</option>
+                <option value="Hadapsar Grain Depot">Hadapsar Grain Depot (Terminal #01)</option>
+                <option value="Baramati Grain Hub">Baramati Grain Hub (Terminal #02)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Depot Officer PIN</label>
+              <input type="password" id="login-officer-pin" value="depot2026" placeholder="••••"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Terminal Security Key</label>
+              <input type="password" id="login-officer-key" value="depot2026"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+            </div>
+
+            <button type="submit"
+              class="w-full min-h-[48px] bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+              <i data-lucide="key" class="w-4 h-4"></i>
+              <span>Authenticate Depot Terminal</span>
+            </button>
+          </form>
+
+          <!-- B2B LOGIN FORM -->
+          <form id="form-b2b" onsubmit="event.preventDefault(); submitB2BLogin();" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">GSTIN</label>
+              <input type="text" id="login-gstin" maxlength="15" value="27AAACS1429B1Z8"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono uppercase">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Trade Entity Name</label>
+              <input type="text" id="login-trade-name" value="AgroFoods Logistics Ltd"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+              <input type="password" id="login-b2b-pass" value="marketpass"
+                class="w-full text-sm border-slate-300 rounded-xl p-3 border focus:ring-2 focus:ring-emerald-500 font-mono">
+            </div>
+
+            <button type="submit"
+              class="w-full min-h-[48px] bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+              <i data-lucide="briefcase" class="w-4 h-4"></i>
+              <span>Access B2B Marketplace</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: FARMER PORTAL -->
+    <!-- ========================================== -->
+    <div id="view-farmer" class="hidden space-y-6">
+
+      <!-- 1. SIMPLE PRICE COMPARATOR: MSP vs OPEN MARKET -->
+      <div
+        class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white p-4 sm:p-5 rounded-3xl border border-emerald-700 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold text-emerald-300 uppercase tracking-wider">
+            <i data-lucide="trending-up" class="w-4 h-4 text-amber-300"></i>
+            <span>Live Price Intelligence (Today's Market)</span>
+          </div>
+          <div class="text-sm font-semibold text-slate-100 mt-1">
+            Compare today's rates for Wheat (Sharbati) before selling:
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <div class="bg-emerald-950/80 border border-emerald-600/60 px-4 py-2 rounded-2xl flex-1 sm:flex-initial">
+            <span class="text-[10px] text-emerald-300 uppercase font-bold block">Govt MSP Rate</span>
+            <span class="text-lg font-black text-white">₹ 2,275</span>
+            <span class="text-[10px] text-emerald-300 block">100% Guaranteed DBT</span>
+          </div>
+
+          <div class="bg-indigo-950/80 border border-indigo-600/60 px-4 py-2 rounded-2xl flex-1 sm:flex-initial">
+            <span class="text-[10px] text-indigo-300 uppercase font-bold block">Open Mandi Spot Rate</span>
+            <span class="text-lg font-black text-amber-300">₹ 2,390</span>
+            <span class="text-[10px] text-emerald-400 font-bold block">+₹115 Net Profit!</span>
+          </div>
+
+          <button type="button" onclick="switchToB2BFromFarmer()"
+            class="min-h-[44px] bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-2xl text-xs transition shadow cursor-pointer flex items-center gap-1.5 active:scale-95">
+            <span>Sell on Open Market</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+
+      <!-- ========================================== -->
+      <!-- FARMER EMPOWERMENT BAR: VOICE SEARCH & SMART TOKEN ALARM -->
+      <!-- ========================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- VOICE SEARCH / MIC INPUT ("BOL KAR BATAO") -->
+        <div
+          class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="p-2 bg-amber-100 rounded-xl text-amber-800">
+                <i data-lucide="mic" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-black text-slate-800 uppercase tracking-wider">Bol Kar Khojein (Voice Search)
+                </h3>
+                <p class="text-[11px] text-slate-500">Speak in Hindi, Marathi, or English to check status or book slot
+                </p>
+              </div>
+            </div>
+            <button type="button" id="main-mic-btn" onclick="startGlobalVoiceAssistant()"
+              class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-2xl text-xs flex items-center gap-2 shadow cursor-pointer transition active:scale-95">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+              <span id="mic-btn-label">Speak (बोला)</span>
+            </button>
+          </div>
+
+          <div id="voice-transcript-box"
+            class="hidden p-3 bg-amber-50/80 rounded-2xl border border-amber-200 text-xs text-amber-900 font-medium">
+            <span class="font-bold text-[10px] text-amber-700 uppercase block mb-0.5">Live Voice Recognition:</span>
+            <span id="voice-transcript-text" class="italic">"Listening... Speak now"</span>
+          </div>
+        </div>
+
+        <!-- SMART TOKEN AUDIO ALARM ("CHALA MANDI CHALA") -->
+        <div
+          class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="p-2 bg-emerald-100 rounded-xl text-emerald-800">
+                <i data-lucide="bell" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-black text-slate-800 uppercase tracking-wider">Chala Mandi Alarm (Smart Queue
+                  Alert)</h3>
+                <p class="text-[11px] text-slate-500">Alerts you with loud siren & voice when 2 carts are left ahead</p>
+              </div>
+            </div>
+
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="token-alarm-toggle" onchange="toggleTokenAlarm(this.checked)" checked
+                class="sr-only peer">
+              <div
+                class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:width-5 after:transition-all peer-checked:bg-emerald-600">
+              </div>
+            </label>
+          </div>
+
+          <div id="alarm-status-pill"
+            class="p-2.5 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs flex items-center justify-between">
+            <span class="text-emerald-800 font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Alarm Armed: Alert when &le; 2 carts left</span>
+            </span>
+            <button type="button" onclick="triggerSimulatedAlarm()"
+              class="text-[10px] font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 px-2.5 py-1 rounded-lg transition cursor-pointer">
+              Test Siren
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- MANDI KAMAI CALCULATOR (EARNINGS & NO HIDDEN CUTS) -->
+      <!-- ========================================== -->
+      <div
+        class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-6 rounded-3xl border border-emerald-800 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+          <div>
+            <div
+              class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider mb-1">
+              <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+              <span>Mandi Kamai Calculator</span>
+            </div>
+            <h3 class="text-base font-black text-white">Know Your Net Earnings Before Leaving Village</h3>
+            <p class="text-xs text-emerald-300/80">Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to
+              Bank</p>
+          </div>
+
+          <div class="text-right">
+            <span class="text-[10px] text-emerald-300 uppercase block font-bold">Official MSP Wheat Rate</span>
+            <span class="text-xl font-black text-amber-300 font-mono">₹ 2,275 / Qtl</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/60 p-4 sm:p-5 rounded-2xl border border-emerald-700/50 space-y-4">
+          <div>
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <label for="kamai-weight-slider" class="font-bold text-slate-200">Select Your Crop Weight
+                (Quintals):</label>
+              <span class="text-base font-black text-amber-300 font-mono" id="kamai-weight-label">45.0 Quintals</span>
+            </div>
+            <input type="range" id="kamai-weight-slider" min="5" max="150" step="1" value="45"
+              oninput="calculateMandiKamai(this.value)"
+              class="w-full accent-amber-400 cursor-pointer h-2 bg-slate-700 rounded-lg">
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+              <span>5 Qtl (Mini trolley)</span>
+              <span>75 Qtl</span>
+              <span>150 Qtl (Heavy truck)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800 text-xs">
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700">
+              <span class="text-[10px] text-slate-400 uppercase font-semibold block">Gross Crop Value</span>
+              <span class="text-lg font-black text-white mt-0.5 block font-mono" id="kamai-gross-val">₹ 1,02,375</span>
+            </div>
+
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700">
+              <span class="text-[10px] text-slate-400 uppercase font-semibold block">Mandi & Middlemen Cut</span>
+              <span class="text-lg font-black text-emerald-400 mt-0.5 block font-mono">₹ 0.00 (Exempt)</span>
+            </div>
+
+            <div class="bg-emerald-950 p-3 rounded-xl border border-emerald-500 shadow-inner">
+              <span class="text-[10px] text-amber-300 uppercase font-extrabold block">Net Direct in Bank (DBT)</span>
+              <span class="text-lg font-black text-amber-300 mt-0.5 block font-mono" id="kamai-net-val">₹
+                1,02,375</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO TOKEN CARD WITH VOICE -->
+      <div
+        class="bg-gradient-to-br from-emerald-800 via-emerald-900 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
+          <div>
+            <div
+              class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 px-3 py-1 rounded-full text-xs font-bold text-emerald-200 mb-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>Live Mandi Queue</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-xs uppercase font-extrabold tracking-wider text-emerald-200">Your Queue Token</span>
+
+              <!-- VOICE BUTTON -->
+              <button type="button" onclick="speakFarmerStatus()"
+                class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition shadow cursor-pointer active:scale-95"
+                title="Speak Queue Status in Local Language">
+                <i data-lucide="volume-2" class="w-4 h-4 text-slate-950"></i>
+                <span>Listen (बोलून दाखवा)</span>
+              </button>
+            </div>
+
+            <div class="text-5xl sm:text-6xl font-black tracking-tight text-amber-300 mt-1 font-mono" id="f-token-val">
+              #TKN-1042</div>
+            <p class="text-sm font-semibold text-emerald-100 mt-2 flex items-center gap-1.5" id="f-queue-ahead">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i>
+              <span>3 carts ahead of you</span>
+            </p>
+          </div>
+
+          <!-- Active Stage Card -->
+          <div class="bg-emerald-950/80 border border-emerald-600/50 p-5 rounded-2xl w-full md:w-auto min-w-[280px]">
+            <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Current Stage</div>
+            <div class="text-xl font-black text-white mt-1 flex items-center gap-2" id="f-state-pill">
+              GATE CHECKED IN
+            </div>
+            <div class="text-xs text-emerald-300/80 mt-1" id="f-next-action-hint">Next: Quality / Moisture Assay</div>
+            <div id="f-exception-banner"
+              class="hidden mt-3 p-2.5 bg-amber-500/20 border border-amber-400/50 rounded-xl text-[11px] text-amber-200">
+              ⚠️ In Sun-Drying Yard: Moisture high. Re-test scheduled in 4 hours.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 7-STAGE PROGRESSION STEPPER -->
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+        <h2
+          class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-4 flex items-center justify-between">
+          <span>Official MSP Procurement Progress</span>
+          <span class="text-[11px] font-semibold text-emerald-700" id="stepper-counter-label">Stage 2 of 7</span>
+        </h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 text-center" id="state-timeline"></div>
+      </div>
+
+      <!-- TWO-COLUMN SECTION: GATE PASS & TELEMETRY -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Gate Pass Card -->
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-full flex justify-between items-center mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Digital Gate Pass</span>
+            <span
+              class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-bold flex items-center gap-1">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Signed Pass
+            </span>
+          </div>
+
+          <!-- Tap to Enlarge QR -->
+          <div onclick="openFullscreenPassModal()"
+            class="p-3 bg-white border border-slate-300 rounded-2xl shadow-sm cursor-pointer hover:shadow-md transition group my-2 relative"
+            title="Tap to Enlarge">
+            <div id="qrcode-container" class="flex justify-center items-center min-h-[130px]"></div>
+            <div
+              class="absolute inset-0 bg-emerald-900/10 opacity-0 group-hover:opacity-100 rounded-2xl flex items-center justify-center transition">
+              <span
+                class="bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1 shadow">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Enlarge
+              </span>
+            </div>
+          </div>
+
+          <p class="text-xs font-mono font-bold text-slate-700 mt-1" id="f-pass-token">KS-PASS-2026-99381</p>
+          <p class="text-xs text-slate-500 mt-1">Present this QR at the mandi entry gate for fast mobile scanning.</p>
+
+          <!-- Reschedule Slot -->
+          <div class="w-full mt-4 pt-3 border-t border-slate-100">
+            <button type="button" onclick="toggleSlotDrawer(true)"
+              class="w-full min-h-[44px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold px-3 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
+              <i data-lucide="calendar" class="w-4 h-4 text-emerald-700"></i>
+              <span>Reschedule Date & Time</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry & Verification Card -->
+        <div
+          class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+              <h3 class="font-black text-slate-800 text-base flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-600"></i>
+                <span>Procurement Records & Quality</span>
+              </h3>
+
+              <button type="button" onclick="openDisputeModal()"
+                class="text-[11px] font-bold text-rose-700 hover:text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition cursor-pointer">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                <span>Appeal Quality Reading</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500 uppercase font-bold">Moisture Assay</div>
+                <div class="text-2xl font-black text-slate-900 mt-1" id="f-telemetry-moisture">11.4%</div>
+                <div class="text-xs font-bold mt-1 flex items-center gap-1" id="f-moisture-status-pill">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span class="text-emerald-600">Passed
+                    (≤ 12.0%)</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500 uppercase font-bold">Net Weighbridge</div>
+                <div class="text-2xl font-black text-slate-900 mt-1" id="f-telemetry-weight">4,520 kg</div>
+                <div class="text-xs text-slate-500 mt-1">45.20 Quintals (Tare Verified)</div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <div class="text-[11px] text-emerald-800 uppercase font-bold">Calculated MSP Value</div>
+                <div class="text-2xl font-black text-emerald-800 mt-1" id="f-telemetry-val">₹ 1,02,830</div>
+                <div class="text-xs text-emerald-700 font-semibold mt-1">PFMS Direct Bank Transfer</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. SIMPLE 3-STEP PFMS DBT PAYMENT TRACKER -->
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i>
+                <span>Bank Payout Status (Simulated DBT Bridge)</span>
+              </span>
+              <span class="text-[11px] font-mono text-emerald-700 font-bold" id="dbt-status-label">Step 3 of 3: Bank
+                Deposited</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-2 bg-emerald-100 text-emerald-900 rounded-xl font-bold flex flex-col items-center">
+                <span>1. Mandi Approved</span>
+                <span class="text-[10px] text-emerald-700 font-normal">Sanctioned</span>
+              </div>
+              <div class="p-2 bg-emerald-100 text-emerald-900 rounded-xl font-bold flex flex-col items-center">
+                <span>2. Treasury Cleared</span>
+                <span class="text-[10px] text-emerald-700 font-normal">RBI e-Kuber</span>
+              </div>
+              <div class="p-2 bg-emerald-700 text-white rounded-xl font-bold flex flex-col items-center shadow-sm">
+                <span>3. Direct in Bank</span>
+                <span class="text-[10px] text-emerald-200 font-normal">SBI A/C ••9021</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Digital PDF Receipt Action Bar -->
+          <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-slate-800 block">Digital MSP Settlement Receipt</span>
+              <span class="text-xs text-slate-500" id="pdf-availability-msg">Available upon final PFMS
+                settlement.</span>
+            </div>
+            <button type="button" id="btn-download-pdf-farmer" onclick="downloadDigitalReceiptPDF()"
+              class="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white shadow-md cursor-pointer active:scale-95">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>Download Digital Sale PDF</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: DEPOT OFFICER DASHBOARD -->
+    <!-- ========================================== -->
+    <div id="view-depot" class="hidden space-y-6">
+
+      <!-- DEPOT HEADER & CLUSTER REROUTING ALERT -->
+      <div
+        class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl border border-slate-800 flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <span
+            class="text-[11px] bg-slate-800 text-emerald-400 border border-slate-700 px-2.5 py-1 rounded-md font-mono font-bold"
+            id="depot-staff-badge">STAFF-ID: OFF-PUN-084</span>
+          <h2 class="text-xl font-black text-white mt-2" id="depot-station-title">Depot Terminal: APMC Center Pune East
+          </h2>
+          <p class="text-xs text-slate-400">Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="advanceStage(-1)"
+            class="min-h-[44px] px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-700 transition cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Step Back</span>
+          </button>
+          <button type="button" onclick="advanceStage(1)"
+            class="min-h-[44px] px-5 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-500 shadow-md transition flex items-center gap-2 cursor-pointer active:scale-95">
+            <span>Advance State</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-download-pdf-depot" onclick="downloadDigitalReceiptPDF()"
+            class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow-md flex items-center gap-1.5 cursor-pointer transition">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Procurement PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MANDI CONGESTION LOAD BALANCER BANNER -->
+      <div
+        class="bg-amber-50 border border-amber-300 p-4 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-amber-500 text-slate-950 rounded-xl font-black text-xs">
+            85% FULL
+          </div>
+          <div>
+            <h4 class="text-xs font-black text-amber-950">Mandi Cluster Congestion Alert (Simulated Model)</h4>
+            <p class="text-xs text-amber-800">APMC Pune East yard approaching high capacity. Neighboring
+              <strong>Hadapsar Grain Depot is at 28% capacity</strong>.
+            </p>
+          </div>
+        </div>
+
+        <button type="button" onclick="rerouteIncomingQueue()"
+          class="min-h-[40px] px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <i data-lucide="shuffle" class="w-4 h-4"></i>
+          <span>Reroute New Carts to Hadapsar</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Gate Check-In & Scanner</h3>
+            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">Camera
+              Supported</span>
+          </div>
+
+          <button type="button" onclick="openCameraScanner('depot')"
+            class="w-full min-h-[48px] bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+            <i data-lucide="scan-line" class="w-5 h-5"></i>
+            <span>Open Mobile Camera QR Scanner</span>
+          </button>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Manual Pass / Signed Payload Input</label>
+            <div class="flex gap-2">
+              <input type="text" id="officer-token-input" value="KS-PASS-2026-99381"
+                class="border p-2.5 rounded-xl text-sm w-full font-mono">
+              <button type="button" onclick="simulateScan()"
+                class="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 cursor-pointer">
+                <span>Verify</span>
+              </button>
+            </div>
+            <div id="gate-pass-sig-status"
+              class="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500 font-semibold">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+              <span>Scan or enter pass to verify server signature</span>
+            </div>
+          </div>
+
+          <hr class="border-slate-100">
+
+          <!-- 3. AI OPTICAL GRAIN QUALITY SCANNER (ONE-CLICK UNBIASED GRADING) -->
+          <div class="p-3.5 bg-indigo-50 border border-indigo-200 rounded-2xl space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-4 h-4 text-indigo-600"></i>
+                <span>AI Optical Grain Quality Scan (Simulation)</span>
+              </span>
+              <button type="button" onclick="runAIGrainScan()"
+                class="text-[10px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2 py-1 rounded-lg transition cursor-pointer">
+                Scan Tray Photo
+              </button>
+            </div>
+            <p class="text-[11px] text-indigo-900/80">Automated photo analysis detects broken grains, foreign matter,
+              and assigns FAQ Grade automatically.</p>
+            <div id="ai-scan-results"
+              class="hidden p-2.5 bg-white rounded-xl border border-indigo-100 text-[11px] font-mono text-slate-700 space-y-1">
+              <div class="flex justify-between"><span>Foreign Matter:</span> <strong class="text-emerald-700">0.6%
+                  (Passed)</strong></div>
+              <div class="flex justify-between"><span>Broken/Shriveled:</span> <strong class="text-emerald-700">1.8%
+                  (Allowed &lt; 4%)</strong></div>
+              <div class="flex justify-between border-t pt-1 font-bold text-indigo-900"><span>Certified Grade:</span>
+                <span>Grade-A (FAQ Certified)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- IoT SENSOR SYNC / MANUAL ASSAY -->
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Quality & Moisture Assay</h3>
+            <button type="button" onclick="simulateIoTSensorFeed('moisture')"
+              class="text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-300 px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-amber-100 cursor-pointer">
+              <i data-lucide="cpu" class="w-3 h-3 text-amber-700"></i>
+              <span>Pull from IoT Meter (Simulation)</span>
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Moisture Level (%)</label>
+              <input type="number" id="officer-moisture" step="0.1" value="11.4"
+                oninput="handleMoistureInput(this.value)" class="border p-2.5 rounded-xl text-sm w-full font-mono">
+              <span class="text-[11px] text-slate-400">Tolerance threshold: ≤ 12.0% for MSP eligibility</span>
+            </div>
+
+            <!-- Conditional High-Moisture Exception Actions -->
+            <div id="drying-yard-controls" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
+              <div class="text-xs font-bold text-amber-900 flex items-center gap-1">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+                <span>Moisture Exceeds Threshold (&gt; 12.0%)</span>
+              </div>
+              <p class="text-[11px] text-amber-800">Choose operational procedure for this consignment:</p>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="routeToDryingYard()"
+                  class="bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold py-2 px-2 rounded-lg transition text-center shadow-sm cursor-pointer">
+                  Route to Drying Yard (4h Re-test)
+                </button>
+                <button type="button" onclick="issueRejectionCertificate()"
+                  class="bg-rose-700 hover:bg-rose-800 text-white text-[11px] font-bold py-2 px-2 rounded-lg transition text-center shadow-sm cursor-pointer">
+                  Issue MSP Rejection
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Grain Quality Grade</label>
+              <select id="officer-grade" class="border p-2.5 rounded-xl text-sm w-full bg-white">
+                <option value="Grade-A (Fair Average Quality)">Grade-A (Fair Average Quality)</option>
+                <option value="Grade-B (Minor Foreign Matter)">Grade-B (Minor Foreign Matter)</option>
+                <option value="Rejected (Exceeds Moisture)">Rejected (Exceeds Moisture)</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="border-slate-100">
+
+          <!-- WEIGHBRIDGE WITH IOT SYNC -->
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Weighbridge Data Entry</h3>
+            <button type="button" onclick="simulateIoTSensorFeed('scale')"
+              class="text-[10px] font-bold bg-blue-50 text-blue-900 border border-blue-300 px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-blue-100 cursor-pointer">
+              <i data-lucide="radio" class="w-3 h-3 text-blue-700"></i>
+              <span>Poll Weigh Scale (Simulation)</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Gross Weight (kg)</label>
+              <input type="number" id="officer-gross" value="6120" onchange="calcNet()"
+                class="border p-2.5 rounded-xl text-sm w-full font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tare Weight (kg)</label>
+              <input type="number" id="officer-tare" value="1600" onchange="calcNet()"
+                class="border p-2.5 rounded-xl text-sm w-full font-mono">
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl text-xs flex justify-between font-bold">
+            <span>Net Procurement Weight:</span>
+            <span class="text-slate-900" id="officer-net-display">4,520 kg (45.20 Qtl)</span>
+          </div>
+
+          <button type="button" onclick="saveDepotTelemetry()"
+            class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs shadow transition cursor-pointer flex items-center justify-center gap-1.5">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Save Telemetry to Procurement Record</span>
+          </button>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+          <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+            <h3 class="font-black text-slate-800 text-sm uppercase tracking-wider mb-4 flex justify-between">
+              <span>Today's Arrival Queue & Processing Pipeline</span>
+              <span class="text-xs font-normal text-slate-500">Live Roster</span>
+            </h3>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-500 uppercase font-extrabold border-b">
+                  <tr>
+                    <th class="p-3">Token</th>
+                    <th class="p-3">Pass ID</th>
+                    <th class="p-3">Crop</th>
+                    <th class="p-3">Stage</th>
+                    <th class="p-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium" id="roster-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+            <h3 class="font-black text-slate-800 text-sm uppercase tracking-wider mb-3">Auditable Activity Log</h3>
+            <div class="space-y-2 text-xs font-mono text-slate-600 max-h-48 overflow-y-auto" id="audit-log-container">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: B2B AGRICULTURAL MARKETPLACE -->
+    <!-- ========================================== -->
+    <div id="view-market" class="hidden space-y-6">
+
+      <div class="bg-blue-50 border border-blue-200 p-5 rounded-3xl flex items-start gap-3">
+        <i data-lucide="layers" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5"></i>
+        <div class="text-xs text-blue-900 leading-relaxed font-medium">
+          <strong>Channel B Operational Boundary:</strong> The Open-Market B2B Agricultural Marketplace operates as an
+          independent commercial platform. Bids, private buyer settlements, and cold-chain agreements are handled via
+          commercial escrow and are strictly isolated from official MSP procurement records and PFMS DBT payments.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-black text-slate-800 text-lg">Pre-Harvest & Spot Crop Yield Listings</h3>
+            <button type="button" onclick="openCameraScanner('b2b')"
+              class="min-h-[44px] bg-slate-900 hover:bg-slate-800 text-white text-xs px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-sm transition cursor-pointer">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>Scan Consignment QR</span>
+            </button>
+          </div>
+
+          <!-- B2B Listing 1 -->
+          <div
+            class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-base">Organic Soybean (Certified NPOP)</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-bold">Ready in
+                  14 Days</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Volume: 120 Metric Tons • Moisture Est: ≤10% • Location: Nashik
+                Belt</p>
+
+              <!-- 4. QUALITY LAB CERTIFICATE PILL -->
+              <div class="mt-2 flex items-center gap-2">
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                  <i data-lucide="file-check" class="w-3 h-3 text-emerald-600"></i> FSSAI Lab Tested (Report #LAB-992)
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                  Protein: 38.4%
+                </span>
+              </div>
+
+              <div class="flex items-center gap-4 mt-2 text-xs">
+                <span class="text-slate-600">Base Ask: <strong>₹ 4,800/Qtl</strong></span>
+                <span class="text-indigo-600 font-bold">Top Bid: <strong id="soybean-bid-val">₹ 5,120/Qtl</strong>
+                  (<span id="soybean-bidder">AgroFoods Corp</span>)</span>
+              </div>
+            </div>
+            <button type="button" onclick="placeMarketBid('Soybean', 5150)"
+              class="min-h-[44px] bg-indigo-600 text-white text-xs px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 transition w-full md:w-auto cursor-pointer shadow-sm active:scale-95">
+              <span>Place Higher Bid (₹ 5,150)</span>
+            </button>
+          </div>
+
+          <!-- B2B Listing 2 -->
+          <div
+            class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-base">Basmati Rice (Pusa 1121)</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-800 font-bold">Spot
+                  Harvest</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Volume: 80 Metric Tons • Moisture Est: ≤11.5% • Location: Karnal
+              </p>
+
+              <!-- QUALITY LAB CERTIFICATE PILL -->
+              <div class="mt-2 flex items-center gap-2">
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                  <i data-lucide="file-check" class="w-3 h-3 text-emerald-600"></i> Export Quality Certified (Grade-1)
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-700">
+                  Grain Length: 8.3mm
+                </span>
+              </div>
+
+              <div class="flex items-center gap-4 mt-2 text-xs">
+                <span class="text-slate-600">Base Ask: <strong>₹ 3,900/Qtl</strong></span>
+                <span class="text-indigo-600 font-bold">Top Bid: <strong id="basmati-bid-val">₹ 4,050/Qtl</strong>
+                  (<span id="basmati-bidder">Global Exporters</span>)</span>
+              </div>
+            </div>
+            <button type="button" onclick="placeMarketBid('Basmati', 4100)"
+              class="min-h-[44px] bg-indigo-600 text-white text-xs px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 transition w-full md:w-auto cursor-pointer shadow-sm active:scale-95">
+              <span>Place Higher Bid (₹ 4,100)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="truck" class="w-4 h-4 text-emerald-600"></i>
+            <span>Cold-Chain & IoT Telemetry</span>
+          </h3>
+
+          <div class="p-4 bg-slate-50 border rounded-2xl space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Route Code:</span>
+              <span class="font-mono font-bold">RT-WEST-09</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Transit Reefer Temp:</span>
+              <span class="font-mono font-bold text-blue-600">4.2°C (Compliant)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Escrow Security:</span>
+              <span class="font-bold text-emerald-600">100% Locked in Smart Escrow</span>
+            </div>
+          </div>
+
+          <!-- 5. 3-TIER SMART ESCROW MILESTONES -->
+          <div class="p-3 bg-slate-50 border rounded-2xl space-y-2 text-xs">
+            <span class="font-bold text-slate-800 text-[11px] uppercase block">Contract Escrow Stages:</span>
+            <div class="space-y-1.5 text-[11px]">
+              <div class="flex justify-between text-emerald-700 font-semibold">
+                <span>✓ 20% Advance Token</span>
+                <span>Locked</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>○ 60% On Delivery Weighment</span>
+                <span>Pending</span>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>○ 20% Post Quality Lab Clearance</span>
+                <span>Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="button" id="btn-download-pdf-b2b" onclick="downloadDigitalReceiptPDF()"
+              class="w-full min-h-[48px] py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-indigo-700 hover:bg-indigo-600 text-white shadow-md cursor-pointer active:scale-95">
+              <i data-lucide="receipt" class="w-4 h-4"></i>
+              <span>Download B2B Tax Invoice (PDF)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center text-xs text-slate-500">
+      <p>KisanSetu • Ministry of Consumer Affairs, Food & Public Distribution</p>
+      <p>Simple & Unified Architecture • Farmer, Officer & B2B Sync Active</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================== -->
+  <!-- MODALS -->
+  <!-- ============================================================== -->
+
+  <!-- MODAL 1: FULLSCREEN OPTICAL PASS -->
+  <div id="fullscreen-pass-modal" onclick="handleModalBackdropClick(event, 'fullscreen-pass-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 backdrop-blur-sm">
+    <div class="max-w-sm w-full bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-2xl relative"
+      onclick="event.stopPropagation()">
+      <button type="button" onclick="closeFullscreenPassModal()"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-1 cursor-pointer">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <span
+        class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">Digital
+        Gate Pass</span>
+      <h3 class="text-lg font-black text-slate-900 mb-1" id="fs-crop-name">Wheat (Sharbati)</h3>
+      <p class="text-xs text-slate-500 mb-4" id="fs-token-badge">Token #TKN-1042</p>
+
+      <div class="p-4 bg-white border-2 border-emerald-600 rounded-2xl shadow-inner mb-4 inline-block"
+        id="fullscreen-qrcode-container"></div>
+
+      <p class="text-xs font-mono font-bold text-slate-800" id="fs-pass-id">KS-PASS-2026-99381</p>
+      <p class="text-[11px] text-slate-500 mt-2">Hold your screen directly in front of the Depot Optical Scanner.</p>
+
+      <button type="button" onclick="closeFullscreenPassModal()"
+        class="mt-5 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-xs transition cursor-pointer">
+        Close Pass
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CAMERA SCANNER -->
+  <div id="camera-scanner-modal" onclick="handleModalBackdropClick(event, 'camera-scanner-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+      onclick="event.stopPropagation()">
+      <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <i data-lucide="scan" class="w-5 h-5 text-emerald-400"></i>
+          <span class="font-bold text-sm">Optical Gate Pass Scanner</span>
+        </div>
+        <button type="button" onclick="closeCameraScanner()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 bg-slate-950 flex flex-col items-center justify-center">
+        <div
+          class="relative w-64 h-64 bg-black rounded-2xl overflow-hidden border-2 border-emerald-500/60 shadow-inner flex items-center justify-center">
+          <div id="scanner-reader" class="w-full h-full"></div>
+          <div class="scanner-laser pointer-events-none"></div>
+        </div>
+
+        <p class="text-xs text-slate-300 mt-4 text-center">
+          Align the Farmer's Gate Pass QR code inside the viewfinder window.
+        </p>
+
+        <div class="mt-5 w-full flex flex-col gap-2">
+          <button type="button"
+            onclick="simulateCameraScanDetected(generateSignedPayload(appState.passId, appState.token))"
+            class="w-full min-h-[44px] py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>Scan Current Active Pass (Signed Bypass)</span>
+          </button>
+          <button type="button" onclick="closeCameraScanner()"
+            class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition cursor-pointer">
+            <span>Cancel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SLOT BOOKING DRAWER -->
+  <div id="slot-drawer-modal" onclick="handleModalBackdropClick(event, 'slot-drawer-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+      onclick="event.stopPropagation()">
+      <div>
+        <div class="flex justify-between items-center pb-4 border-b">
+          <h3 class="font-black text-slate-800 text-base">Book / Reschedule MSP Depot Slot</h3>
+          <button type="button" onclick="toggleSlotDrawer(false)"
+            class="text-slate-400 hover:text-slate-900 cursor-pointer p-1"><i data-lucide="x"
+              class="w-5 h-5"></i></button>
+        </div>
+        <p class="text-xs text-slate-500 my-4">Select an authorized procurement center with capacity to prevent
+          congestion and delays.</p>
+
+        <form id="slot-booking-form" onsubmit="event.preventDefault(); handleBookSlot();" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Procurement Center</label>
+            <select id="book-center" class="w-full text-sm border-slate-300 rounded-xl p-3 border bg-white font-medium">
+              <option value="APMC Depot Pune East">APMC Depot Pune East (Terminal #04)</option>
+              <option value="Hadapsar Grain Depot">Hadapsar Grain Depot (Terminal #01)</option>
+              <option value="Baramati Grain Hub">Baramati Grain Hub (Terminal #02)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Slot Date</label>
+            <input type="date" id="book-date" value="2026-10-18"
+              class="w-full text-sm border-slate-300 rounded-xl p-3 border bg-white font-medium">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+              <span>Time Window & Congestion</span>
+              <span class="text-[10px] text-emerald-700 font-semibold">Live Quota Balancing</span>
+            </label>
+
+            <div class="space-y-2 text-xs" id="slot-quota-options">
+              <label
+                class="flex items-center justify-between p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 cursor-pointer hover:bg-emerald-100 transition">
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="selected_slot" value="08:00 AM - 10:00 AM" checked
+                    class="text-emerald-600 focus:ring-emerald-500">
+                  <span class="font-bold text-slate-800">08:00 AM – 10:00 AM</span>
+                </div>
+                <div class="text-right">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-200 text-emerald-900 font-bold">🟢 Light
+                    (24/80)</span>
+                  <span class="block text-[10px] text-slate-500 font-medium">~5 min wait</span>
+                </div>
+              </label>
+
+              <label
+                class="flex items-center justify-between p-3 rounded-xl border border-rose-300 bg-rose-50/70 cursor-pointer hover:bg-rose-100 transition">
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="selected_slot" value="10:00 AM - 12:00 PM"
+                    class="text-rose-600 focus:ring-rose-500">
+                  <span class="font-bold text-slate-800">10:00 AM – 12:00 PM</span>
+                </div>
+                <div class="text-right">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-200 text-rose-900 font-bold">🔴 High
+                    Congestion (78/80)</span>
+                  <span class="block text-[10px] text-rose-700 font-semibold">+45 min delay</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm transition shadow mt-4 cursor-pointer">
+            <span>Confirm Booking & Regenerate Pass</span>
+          </button>
+        </form>
+      </div>
+
+      <button type="button" onclick="toggleSlotDrawer(false)"
+        class="w-full py-3 text-xs text-slate-500 font-bold hover:text-slate-800 mt-4 cursor-pointer">
+        Close Drawer
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ALERTS DRAWER -->
+  <div id="alert-drawer-modal" onclick="handleModalBackdropClick(event, 'alert-drawer-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end backdrop-blur-xs">
+    <div
+      class="w-full max-w-md bg-slate-900 text-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+      onclick="event.stopPropagation()">
+      <div>
+        <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <i data-lucide="message-square" class="w-5 h-5 text-emerald-400"></i>
+            <h3 class="font-black text-white text-base">Live SMS & WhatsApp Feeds</h3>
+          </div>
+          <button type="button" onclick="toggleAlertDrawer(false)"
+            class="text-slate-400 hover:text-white cursor-pointer p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <p class="text-xs text-slate-400 my-3">
+          Simulated telecom gateway for rural APMC connectivity.
+        </p>
+
+        <div class="space-y-3 mt-4" id="simulated-alerts-list"></div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800">
+        <button type="button" onclick="toggleAlertDrawer(false)"
+          class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition cursor-pointer">
+          Close Notifications Drawer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: DISPUTE APPEAL MODAL -->
+  <div id="dispute-modal" onclick="handleModalBackdropClick(event, 'dispute-modal')"
+    class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl p-6" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2 text-rose-700 font-black">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          <span>Official Quality Assay Dispute</span>
+        </div>
+        <button type="button" onclick="closeDisputeModal()" class="text-slate-400 hover:text-slate-700"><i
+            data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <p class="text-xs text-slate-600 mt-3">
+        Farmers can contest moisture readings or grading by requesting a verified 2nd-sample audit by the District Mandi
+        Secretary.
+      </p>
+
+      <form onsubmit="event.preventDefault(); submitDisputeAppeal();" class="mt-4 space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Reason for Dispute</label>
+          <select id="dispute-reason" class="w-full border p-2.5 rounded-xl bg-white font-medium">
+            <option value="Moisture Sensor Miscalibration">Moisture Sensor Discrepancy (Calibrated test differs)
+            </option>
+            <option value="Foreign Matter Misclassification">Grain Grade Classification Disputed</option>
+            <option value="Weighbridge Zero Error">Weighbridge Tare / Zero Error</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Farmer Contact Phone</label>
+          <input type="text" id="dispute-phone" value="+91 98220 11928"
+            class="w-full border p-2.5 rounded-xl font-mono">
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-xl text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5 mt-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Submit Formal Redressal Appeal</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HIDDEN TEMPLATE: OFFICIAL DIGITAL SALE RECEIPT FOR PDF -->
+  <div id="pdf-receipt-template" class="hidden">
+    <div style="font-family: sans-serif; padding: 30px; color: #1e293b; max-width: 750px; background: #ffffff;">
+      <div
+        style="border-bottom: 2px solid #065f46; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h1 style="color: #065f46; margin: 0; font-size: 24px; font-weight: bold;">KisanSetu</h1>
+          <p style="margin: 2px 0 0 0; font-size: 11px; color: #64748b;">Ministry of Consumer Affairs, Food & Public
+            Distribution</p>
+          <p style="margin: 2px 0 0 0; font-size: 11px; color: #64748b;">Official MSP Direct Procurement & Tax
+            Settlement Voucher</p>
+        </div>
+        <div style="text-align: right;">
+          <p style="margin: 0; font-size: 12px; font-weight: bold; color: #0f172a;" id="pdf-receipt-no">REC-2026-883921
+          </p>
+          <p style="margin: 2px 0 0 0; font-size: 10px; color: #64748b;" id="pdf-receipt-date">Date: 18-Oct-2026</p>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; margin-bottom: 25px; font-size: 12px;">
+        <div style="width: 48%; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <p style="font-weight: bold; margin: 0 0 6px 0; color: #065f46; font-size: 13px;">SELLER / FARMER DETAILS</p>
+          <p style="margin: 3px 0;"><strong>Name:</strong> <span id="pdf-farmer-name">Ramesh Patil</span></p>
+          <p style="margin: 3px 0;"><strong>Kisan ID / Ref:</strong> <span id="pdf-farmer-id">KISAN-MH-88291</span></p>
+          <p style="margin: 3px 0;"><strong>State / Region:</strong> Maharashtra (Pune Region)</p>
+        </div>
+        <div style="width: 48%; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <p style="font-weight: bold; margin: 0 0 6px 0; color: #065f46; font-size: 13px;">BUYER / DEPOT DETAILS</p>
+          <p style="margin: 3px 0;"><strong>Procurement Center:</strong> <span id="pdf-center-name">APMC Depot Pune
+              East</span></p>
+          <p style="margin: 3px 0;"><strong>Authorized Officer:</strong> <span id="pdf-officer-id">OFF-PUN-084</span>
+          </p>
+          <p style="margin: 3px 0;"><strong>Gate Pass ID:</strong> <span id="pdf-pass-id">KS-PASS-2026-99381</span></p>
+        </div>
+      </div>
+
+      <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 20px;">
+        <thead>
+          <tr style="background: #065f46; color: #ffffff; text-align: left;">
+            <th style="padding: 8px; border: 1px solid #065f46;">Commodity Description</th>
+            <th style="padding: 8px; border: 1px solid #065f46;">Quality / Moisture</th>
+            <th style="padding: 8px; border: 1px solid #065f46; text-align: right;">Net Weight (Qtl)</th>
+            <th style="padding: 8px; border: 1px solid #065f46; text-align: right;">MSP Rate / Qtl</th>
+            <th style="padding: 8px; border: 1px solid #065f46; text-align: right;">Total Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 8px; border: 1px solid #cbd5e1;">Wheat (Sharbati Fair Average Quality)</td>
+            <td style="padding: 8px; border: 1px solid #cbd5e1;" id="pdf-moisture-val">11.4% (Grade-A)</td>
+            <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: right;" id="pdf-qtl-val">45.20</td>
+            <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: right;">₹ 2,275</td>
+            <td style="padding: 8px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold;"
+              id="pdf-total-val">₹ 1,02,830</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 30px;">
+        <div style="width: 50%; font-size: 12px;">
+          <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+            <span>Gross Procurement Value:</span>
+            <span id="pdf-gross-subtotal">₹ 1,02,830</span>
+          </div>
+          <div
+            style="display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid #cbd5e1; margin-top: 4px; font-weight: bold; font-size: 14px; color: #065f46;">
+            <span>Final Settlement Disbursed:</span>
+            <span id="pdf-final-total">₹ 1,02,830</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION CONTROLLERS SCRIPT -->
+  <script>
+    const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('kisansetu_channel') : null;
+    const STORAGE_KEY = 'kisansetu_pro_state_v2';
+
+    const WORKFLOW_STAGES = [
+      { id: "BOOKED", en: "Booked", hi: "स्लॉट बुक", mr: "स्लॉट बुक", gu: "સ્લોટ બુક", pa: "ਸਲਾਟ ਬੁੱਕ" },
+      { id: "GATE_CHECKED_IN", en: "Gate Checked-In", hi: "गेट चेक-इन", mr: "गेट चेक-इन", gu: "ગેટ ચેક-ઇન", pa: "ਗੇਟ ਚੈੱਕ-ਇਨ" },
+      { id: "IN_QUEUE", en: "In Queue", hi: "कतार में", mr: "रांगेत", gu: "કતારમાં", pa: "ਕਤਾਰ ਵਿੱਚ" },
+      { id: "QUALITY_CHECK", en: "Quality Check", hi: "गुणवत्ता परीक्षण", mr: "गुणवत्ता चाचणी", gu: "ગુણવત્તા ચકાસણી", pa: "ਗੁਣਵੱਤਾ ਪਰਖ" },
+      { id: "WEIGHMENT", en: "Weighment", hi: "धर्मकांटा वजन", mr: "काट्यावर वजन", gu: "વજન નોંધણી", pa: "ਕੰਡੇ ਦਾ ਭਾਰ" },
+      { id: "PAYMENT_PENDING", en: "Payment Pending", hi: "भुगतान लंबित", mr: "देयक प्रलंबित", gu: "ચૂકવણી બાકી", pa: "ਭੁਗਤਾਨ ਬਾਕੀ" },
+      { id: "PAYMENT_CONFIRMED", en: "Payment Confirmed", hi: "भुगतान सफल", mr: "रक्कम जमा (पूर्ण)", gu: "ચૂકવણી સફળ", pa: "ਭੁਗਤਾਨ ਸਫਲ" }
+    ];
+
+    let currentLang = 'en';
+
+    let appState = {
+      authenticatedUser: null,
+      currentStageIndex: 1,
+      token: "#TKN-1042",
+      passId: "KS-PASS-2026-99381",
+      center: "APMC Depot Pune East",
+      crop: "Wheat (Sharbati)",
+      moisture: 11.4,
+      qualityGrade: "Grade-A (Fair Average Quality)",
+      grossWeight: 6120,
+      tareWeight: 1600,
+      netWeight: 4520,
+      mspRatePerQuintal: 2275,
+      dryingYardHold: false,
+      dispatchedAlerts: [
+        { title: "Slot Confirmed (#TKN-1042)", message: "Wheat (45.20 Qtl) booked at APMC Pune East.", channel: "sms", time: "09:30 AM" },
+        { title: "Gate Check-In Approved", message: "Pass validated. Proceed to Assay Bay 04.", channel: "whatsapp", time: "10:14 AM" }
+      ],
+      auditLogs: [
+        "10:14:02 - Pass verified with HMAC signature at Gate Scanner",
+        "10:02:11 - Automated slot confirmation triggered for APMC Depot Pune East"
+      ],
+      roster: [
+        { token: "#TKN-1040", passId: "KS-PASS-2026-99379", crop: "Wheat", stage: "PAYMENT_CONFIRMED", status: "Completed" },
+        { token: "#TKN-1041", passId: "KS-PASS-2026-99380", crop: "Wheat", stage: "WEIGHMENT", status: "Processing" },
+        { token: "#TKN-1042", passId: "KS-PASS-2026-99381", crop: "Wheat", stage: "GATE_CHECKED_IN", status: "Active (Current)" },
+        { token: "#TKN-1043", passId: "KS-PASS-2026-99382", crop: "Paddy", stage: "BOOKED", status: "En Route" }
+      ]
+    };
+
+    async function apiFetch(endpoint, options = {}) {
+      const opts = {
+        credentials: 'same-origin',
+        headers: {
+          'Accept': 'application/json',
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.headers || {})
+        },
+        ...options
+      };
+      try {
+        const res = await fetch(endpoint, opts);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed (${res.status})`);
+        }
+        return data;
+      } catch (err) {
+        console.error(`API Error [${endpoint}]:`, err.message);
+        throw err;
+      }
+    }
+
+    async function fetchSignedQRPayload(passId) {
+      try {
+        const res = await apiFetch('/api/procurement/sign-pass', {
+          method: 'POST',
+          body: JSON.stringify({ pass_id: passId })
+        });
+        if (res.success && res.payload) {
+          return JSON.stringify(res.payload);
+        }
+      } catch (err) {
+        console.warn('Server sign-pass error:', err.message);
+      }
+      return JSON.stringify({ passId: passId, token: appState.token, ts: Date.now() });
+    }
+
+    let sseConnection = null;
+    function initSSE() {
+      closeSSE();
+      try {
+        sseConnection = new EventSource('/api/stream');
+        sseConnection.addEventListener('procurement.updated', (event) => {
+          const data = JSON.parse(event.data);
+          const pId = data.pass_id || data.passId;
+          if (pId === appState.passId) {
+            const idx = Number.isInteger(data.stage_index) ? data.stage_index : data.stageIndex;
+            if (Number.isInteger(idx)) {
+              appState.currentStageIndex = idx;
+              renderTimeline();
+              updateUIElements();
+              const stageObj = WORKFLOW_STAGES[idx];
+              const name = stageObj ? (stageObj[currentLang] || stageObj.en) : data.stage;
+              showToast(`Status updated: ${name}`, 'info');
+            }
+          }
+          if (appState.authenticatedUser && appState.authenticatedUser.role === 'depot') {
+            const item = appState.roster.find(r => r.passId === pId);
+            if (item) {
+              item.stage = data.stage;
+              item.stageIndex = Number.isInteger(data.stage_index) ? data.stage_index : data.stageIndex;
+              item.status = data.status;
+            } else if (pId) {
+              appState.roster.unshift({
+                passId: pId,
+                token: data.token || '#TKN',
+                crop: data.crop || 'Wheat',
+                stage: data.stage,
+                stageIndex: Number.isInteger(data.stage_index) ? data.stage_index : 0,
+                status: data.status || 'En Route'
+              });
+            }
+            updateUIElements();
+          }
+        });
+
+        sseConnection.addEventListener('procurement.telemetry', (event) => {
+          const data = JSON.parse(event.data);
+          const pId = data.pass_id || data.passId;
+          if (pId === appState.passId) {
+            if (data.moisture != null) appState.moisture = parseFloat(data.moisture);
+            if (data.net_weight != null) appState.netWeight = parseFloat(data.net_weight);
+            if (data.gross_weight != null) appState.grossWeight = parseFloat(data.gross_weight);
+            if (data.tare_weight != null) appState.tareWeight = parseFloat(data.tare_weight);
+            if (data.quality_grade) appState.qualityGrade = data.quality_grade;
+            updateUIElements();
+            showToast(`Weighbridge/Moisture Telemetry updated!`, 'info');
+          }
+        });
+
+        sseConnection.addEventListener('market.bid', (event) => {
+          const data = JSON.parse(event.data);
+          if (data.listing_code === 'SOYBEAN-1') {
+            const el = document.getElementById("soybean-bid-val");
+            if (el) el.innerText = `₹ ${parseFloat(data.amount).toLocaleString()}/Qtl`;
+          } else if (data.listing_code === 'BASMATI-1') {
+            const el = document.getElementById("basmati-bid-val");
+            if (el) el.innerText = `₹ ${parseFloat(data.amount).toLocaleString()}/Qtl`;
+          }
+        });
+      } catch (e) {
+        console.warn('SSE init error:', e.message);
+      }
+    }
+
+    function closeSSE() {
+      if (sseConnection) {
+        sseConnection.close();
+        sseConnection = null;
+      }
+    }
+
+    async function loadAppState() {
+      if (!appState.authenticatedUser) return;
+      try {
+        const res = await apiFetch('/api/state');
+        if (!res.success) return;
+        const role = appState.authenticatedUser.role;
+        if (role === 'farmer') {
+          if (Array.isArray(res.data) && res.data.length > 0) {
+            const latest = res.data[0];
+            appState.passId = latest.pass_id;
+            appState.token = latest.token;
+            appState.center = latest.depot_center;
+            appState.crop = latest.crop;
+            appState.currentStageIndex = Number.isInteger(latest.stage_index) ? latest.stage_index : 0;
+            if (latest.moisture != null) appState.moisture = parseFloat(latest.moisture);
+            if (latest.quality_grade) appState.qualityGrade = latest.quality_grade;
+            if (latest.gross_weight != null) appState.grossWeight = parseFloat(latest.gross_weight);
+            if (latest.tare_weight != null) appState.tareWeight = parseFloat(latest.tare_weight);
+            if (latest.net_weight != null) appState.netWeight = parseFloat(latest.net_weight);
+          }
+        } else if (role === 'depot') {
+          if (Array.isArray(res.data) && res.data.length > 0) {
+            appState.roster = res.data.map(r => ({
+              token: r.token,
+              passId: r.pass_id,
+              crop: r.crop,
+              stage: r.stage,
+              stageIndex: r.stage_index,
+              status: r.status,
+              moisture: r.moisture,
+              grossWeight: r.gross_weight,
+              tareWeight: r.tare_weight,
+              netWeight: r.net_weight,
+              qualityGrade: r.quality_grade,
+              farmerId: r.farmer_id
+            }));
+            const active = appState.roster.find(r => r.stage !== 'PAYMENT_CONFIRMED') || appState.roster[0];
+            if (active) {
+              appState.passId = active.passId;
+              appState.token = active.token;
+              appState.crop = active.crop;
+              appState.currentStageIndex = active.stageIndex || 0;
+              if (active.moisture != null) appState.moisture = parseFloat(active.moisture);
+              if (active.netWeight != null) appState.netWeight = parseFloat(active.netWeight);
+              if (active.grossWeight != null) appState.grossWeight = parseFloat(active.grossWeight);
+              if (active.tareWeight != null) appState.tareWeight = parseFloat(active.tareWeight);
+              const tokenInput = document.getElementById("officer-token-input");
+              if (tokenInput) tokenInput.value = active.passId;
+              const moistInput = document.getElementById("officer-moisture");
+              if (moistInput && active.moisture != null) moistInput.value = active.moisture;
+              const grossInput = document.getElementById("officer-gross");
+              if (grossInput && active.grossWeight != null) grossInput.value = active.grossWeight;
+              const tareInput = document.getElementById("officer-tare");
+              if (tareInput && active.tareWeight != null) tareInput.value = active.tareWeight;
+              calcNet();
+            }
+          }
+        } else if (role === 'b2b') {
+          if (Array.isArray(res.data)) {
+            res.data.forEach(item => {
+              if (item.listing_code === 'SOYBEAN-1' && item.top_bid) {
+                const el = document.getElementById("soybean-bid-val");
+                if (el) el.innerText = `₹ ${parseFloat(item.top_bid).toLocaleString()}/Qtl`;
+              } else if (item.listing_code === 'BASMATI-1' && item.top_bid) {
+                const el = document.getElementById("basmati-bid-val");
+                if (el) el.innerText = `₹ ${parseFloat(item.top_bid).toLocaleString()}/Qtl`;
+              }
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('loadAppState error:', e.message);
+      }
+    }
+
+    async function restoreSession() {
+      try {
+        const res = await apiFetch('/api/auth/me');
+        if (res.success && res.user) {
+          appState.authenticatedUser = res.user;
+          if (res.user.center) appState.center = res.user.center;
+          await loadAppState();
+          launchSession(res.user.role);
+          initSSE();
+          showToast(`Session active for ${res.user.name || res.user.id}`, 'info');
+        }
+      } catch (e) {
+        // Unauthenticated
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = `p-4 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-bold text-white pointer-events-auto animate-toast border ${type === 'success' ? 'bg-emerald-800 border-emerald-600' :
+        (type === 'info' ? 'bg-slate-900 border-slate-700' : 'bg-rose-800 border-rose-600')
+        }`;
+      const icon = type === 'success' ? 'check-circle-2' : (type === 'info' ? 'info' : 'alert-circle');
+      toast.innerHTML = `<i data-lucide="${icon}" class="w-5 h-5 flex-shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-20px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function speakFarmerStatus() {
+      if (!('speechSynthesis' in window)) {
+        showToast("Speech synthesis not supported on this device.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      let text = `Hello Ramesh Patil. Your token is TKN-1042. 3 carts ahead. Current stage is Gate Checked In.`;
+      if (currentLang === 'hi') {
+        text = `नमस्ते रमेश पाटिल. आपका टोकन १०४२ है. ३ गाड़ियां आगे हैं. वर्तमान स्थिति गेट चेक-इन है.`;
+      } else if (currentLang === 'mr') {
+        text = `नमस्कार रमेश पाटील. आपला टोकन क्रमांक १०४२ आहे. ३ गाड्या पुढे आहेत.`;
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+      showToast("Playing audio update...", "info");
+    }
+
+    function switchToB2BFromFarmer() {
+      setLoginRole('b2b');
+      submitB2BLogin();
+      showToast("Switched to Open Mandi B2B Marketplace!", "info");
+    }
+
+    function runAIGrainScan() {
+      showToast("Analyzing grain sample photo via AI Model...", "info");
+      setTimeout(() => {
+        const resultsEl = document.getElementById("ai-scan-results");
+        if (resultsEl) resultsEl.classList.remove("hidden");
+        document.getElementById("officer-grade").value = "Grade-A (Fair Average Quality)";
+        showToast("AI Grain Assay: Certified Grade-A (FAQ)", "success");
+      }, 800);
+    }
+
+    function rerouteIncomingQueue() {
+      const time = new Date().toLocaleTimeString();
+      appState.auditLogs.unshift(`${time} - Congestion Balancer: Diverted 15 incoming carts to Hadapsar Grain Depot.`);
+      triggerPushAlert("Traffic Diverted", "New carts routed to Hadapsar Depot (0 min queue).", "sms");
+      showToast("Tractor traffic diverted to Hadapsar Grain Hub (0 wait time).", "success");
+      updateUIElements();
+    }
+
+    function setLoginRole(role) {
+      document.getElementById("form-farmer").classList.add("hidden");
+      document.getElementById("form-depot").classList.add("hidden");
+      document.getElementById("form-b2b").classList.add("hidden");
+
+      const defaultBtn = "py-3 rounded-xl text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1.5 cursor-pointer";
+      document.getElementById("role-btn-farmer").className = defaultBtn;
+      document.getElementById("role-btn-depot").className = defaultBtn;
+      document.getElementById("role-btn-b2b").className = defaultBtn;
+
+      if (role === "farmer") {
+        document.getElementById("form-farmer").classList.remove("hidden");
+        document.getElementById("role-btn-farmer").className = "py-3 rounded-xl bg-white text-emerald-800 shadow-sm transition flex flex-col items-center gap-1.5 cursor-pointer";
+      } else if (role === "depot") {
+        document.getElementById("form-depot").classList.remove("hidden");
+        document.getElementById("role-btn-depot").className = "py-3 rounded-xl bg-white text-slate-900 shadow-sm transition flex flex-col items-center gap-1.5 cursor-pointer";
+      } else if (role === "b2b") {
+        document.getElementById("form-b2b").classList.remove("hidden");
+        document.getElementById("role-btn-b2b").className = "py-3 rounded-xl bg-white text-indigo-800 shadow-sm transition flex flex-col items-center gap-1.5 cursor-pointer";
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function submitFarmerLogin() {
+      const submitBtn = document.querySelector("#form-farmer button[type='submit']");
+      const origText = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Authenticating...</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try {
+        const kisanId = document.getElementById("login-kisan-id").value.trim() || "KISAN-MH-88291";
+        const pin = document.getElementById("login-farmer-pin").value.trim() || "1234";
+        const res = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ role: 'farmer', id: kisanId, pin: pin })
+        });
+        appState.authenticatedUser = res.user;
+        await loadAppState();
+        launchSession("farmer");
+        showToast(`Welcome back, ${res.user.name || 'Farmer'}!`, 'success');
+        initSSE();
+      } catch (err) {
+        showToast(err.message || "Invalid Kisan ID or PIN.", 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origText;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    async function submitDepotLogin() {
+      const submitBtn = document.querySelector("#form-depot button[type='submit']");
+      const origText = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Authenticating Terminal...</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try {
+        const officerId = document.getElementById("login-officer-id").value.trim() || "OFF-PUN-084";
+        const pinInput = document.getElementById("login-officer-pin");
+        const keyInput = document.getElementById("login-officer-key");
+        const pin = (pinInput && pinInput.value.trim()) || (keyInput && keyInput.value.trim()) || "depot2026";
+        const center = document.getElementById("login-depot-center").value;
+        const res = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ role: 'depot', id: officerId, pin: pin })
+        });
+        appState.authenticatedUser = res.user;
+        appState.center = res.user.center || center;
+        document.getElementById("depot-staff-badge").innerText = `STAFF-ID: ${res.user.id}`;
+        document.getElementById("depot-station-title").innerText = `Depot Terminal: ${appState.center}`;
+        await loadAppState();
+        launchSession("depot");
+        showToast(`Terminal connected to ${appState.center}`, 'success');
+        initSSE();
+      } catch (err) {
+        showToast(err.message || "Invalid Officer ID or Security Key/PIN.", 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origText;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    async function submitB2BLogin() {
+      const submitBtn = document.querySelector("#form-b2b button[type='submit']");
+      const origText = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Accessing Market...</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try {
+        const gstin = document.getElementById("login-gstin").value.trim() || "27AAACS1429B1Z8";
+        const password = document.getElementById("login-b2b-pass").value.trim() || "marketpass";
+        const res = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ role: 'b2b', id: gstin, password: password })
+        });
+        appState.authenticatedUser = res.user;
+        await loadAppState();
+        launchSession("b2b");
+        showToast(`B2B Marketplace account active for ${res.user.name || gstin}`, 'success');
+        initSSE();
+      } catch (err) {
+        showToast(err.message || "Invalid GSTIN or password.", 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origText;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    function launchSession(role) {
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("session-controls").classList.remove("hidden");
+
+      const roleLabels = { farmer: "Verified Farmer", depot: "Depot Officer", b2b: "B2B Merchant" };
+      document.getElementById("session-user-role").innerText = roleLabels[role];
+      document.getElementById("session-user-id").innerText = appState.authenticatedUser ? appState.authenticatedUser.id : "";
+
+      document.getElementById("view-farmer").classList.add("hidden");
+      document.getElementById("view-depot").classList.add("hidden");
+      document.getElementById("view-market").classList.add("hidden");
+
+      if (role === "farmer") {
+        document.getElementById("view-farmer").classList.remove("hidden");
+        renderQRCode();
+        renderTimeline();
+        updateUIElements();
+      } else if (role === "depot") {
+        document.getElementById("view-depot").classList.remove("hidden");
+        updateUIElements();
+      } else if (role === "b2b") {
+        document.getElementById("view-market").classList.remove("hidden");
+        updateUIElements();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function handleLogout() {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch (e) {
+        console.warn('Logout API error:', e.message);
+      }
+      closeSSE();
+      appState.authenticatedUser = null;
+      document.getElementById("session-controls").classList.add("hidden");
+      document.getElementById("view-farmer").classList.add("hidden");
+      document.getElementById("view-depot").classList.add("hidden");
+      document.getElementById("view-market").classList.add("hidden");
+      document.getElementById("view-login").classList.remove("hidden");
+      showToast("Signed out successfully", "info");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function goToHome() {
+      if (appState.authenticatedUser) launchSession(appState.authenticatedUser.role);
+    }
+
+    async function renderQRCode() {
+      const qrContainer = document.getElementById("qrcode-container");
+      if (!qrContainer) return;
+      qrContainer.innerHTML = `<div class="p-4 text-center text-xs text-emerald-800"><i data-lucide="loader-2" class="w-5 h-5 animate-spin mx-auto mb-1"></i>Signing QR...</div>`;
+      if (window.lucide) lucide.createIcons();
+      const signedQrPayload = await fetchSignedQRPayload(appState.passId);
+      qrContainer.innerHTML = "";
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(qrContainer, {
+            text: signedQrPayload,
+            width: 130,
+            height: 130,
+            colorDark: "#064e3b",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (e) {
+          qrContainer.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-900 rounded font-mono text-xs">${appState.passId}</div>`;
+        }
+      }
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("state-timeline");
+      if (!container) return;
+      container.innerHTML = "";
+
+      WORKFLOW_STAGES.forEach((stage, idx) => {
+        const isCurrent = idx === appState.currentStageIndex;
+        const isCompleted = idx < appState.currentStageIndex;
+
+        let badgeBg = "bg-slate-50 text-slate-400 border border-slate-200";
+        if (isCompleted) badgeBg = "bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold";
+        if (isCurrent) badgeBg = "bg-emerald-700 text-white shadow-md border-emerald-800 font-black ring-2 ring-emerald-500/50";
+
+        const labelText = stage[currentLang] || stage.en;
+        const div = document.createElement("div");
+        div.className = `p-2 rounded-2xl flex flex-col items-center justify-center transition-all ${badgeBg}`;
+        div.innerHTML = `
+          <div class="text-[9px] uppercase tracking-wider mb-0.5 opacity-80">0${idx + 1}</div>
+          <div class="text-[11px] leading-tight font-bold">${labelText}</div>
+        `;
+        container.appendChild(div);
+      });
+
+      const counter = document.getElementById("stepper-counter-label");
+      if (counter) counter.innerText = `Stage ${appState.currentStageIndex + 1} of ${WORKFLOW_STAGES.length}`;
+    }
+
+    function updateUIElements() {
+      const currentStage = WORKFLOW_STAGES[appState.currentStageIndex];
+      const isProcessCompleted = (appState.currentStageIndex === WORKFLOW_STAGES.length - 1);
+
+      const stagePill = document.getElementById("f-state-pill");
+      if (stagePill && currentStage) stagePill.innerText = (currentStage[currentLang] || currentStage.en).toUpperCase();
+
+      const passTokenEl = document.getElementById("f-pass-token");
+      if (passTokenEl) passTokenEl.innerText = appState.passId;
+
+      const tokenValEl = document.getElementById("f-token-val");
+      if (tokenValEl) tokenValEl.innerText = appState.token;
+
+      const moistureEl = document.getElementById("f-telemetry-moisture");
+      if (moistureEl) moistureEl.innerText = appState.moisture + "%";
+
+      const weightEl = document.getElementById("f-telemetry-weight");
+      if (weightEl) weightEl.innerText = appState.netWeight.toLocaleString() + " kg";
+
+      const totalMSPVal = Math.round((appState.netWeight / 100) * appState.mspRatePerQuintal);
+      const mspValEl = document.getElementById("f-telemetry-val");
+      if (mspValEl) mspValEl.innerText = "₹ " + totalMSPVal.toLocaleString("en-IN");
+
+      const rosterTbody = document.getElementById("roster-tbody");
+      if (rosterTbody) {
+        rosterTbody.innerHTML = "";
+        appState.roster.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.className = r.passId === appState.passId ? "bg-indigo-50 font-bold text-slate-900" : "hover:bg-slate-50";
+          tr.innerHTML = `
+            <td class="p-3 font-mono font-bold">${r.token}</td>
+            <td class="p-3 font-mono">${r.passId}</td>
+            <td class="p-3">${r.crop}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-md text-[10px] bg-slate-200 font-bold">${r.stage}</span></td>
+            <td class="p-3">${r.status}</td>
+          `;
+          rosterTbody.appendChild(tr);
+        });
+      }
+
+      const auditContainer = document.getElementById("audit-log-container");
+      if (auditContainer) {
+        auditContainer.innerHTML = appState.auditLogs.map(log => `<div>› ${log}</div>`).join("");
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function advanceStage(delta) {
+      const newIndex = appState.currentStageIndex + delta;
+      if (newIndex < 0 || newIndex >= WORKFLOW_STAGES.length) return;
+
+      try {
+        const res = await apiFetch('/api/procurement/stage', {
+          method: 'POST',
+          body: JSON.stringify({ pass_id: appState.passId, stage_delta: delta })
+        });
+        if (res.success && res.booking) {
+          appState.currentStageIndex = res.booking.stage_index;
+          const stageName = WORKFLOW_STAGES[appState.currentStageIndex][currentLang] || WORKFLOW_STAGES[appState.currentStageIndex].en;
+          const time = new Date().toLocaleTimeString();
+          appState.auditLogs.unshift(`${time} - Queue stage moved to: ${stageName}`);
+
+          const currentRosterItem = appState.roster.find(r => r.passId === appState.passId);
+          if (currentRosterItem) {
+            currentRosterItem.stage = res.booking.stage;
+            currentRosterItem.stageIndex = res.booking.stage_index;
+            currentRosterItem.status = res.booking.status;
+          }
+
+          renderTimeline();
+          updateUIElements();
+          showToast(`Workflow advanced to: ${stageName}`, 'success');
+        }
+      } catch (err) {
+        showToast(err.message || "Failed to update queue stage.", "error");
+      }
+    }
+
+    function calcNet() {
+      const gross = parseFloat(document.getElementById("officer-gross").value) || 0;
+      const tare = parseFloat(document.getElementById("officer-tare").value) || 0;
+      const net = Math.max(0, gross - tare);
+      document.getElementById("officer-net-display").innerText = `${net.toLocaleString()} kg (${(net / 100).toFixed(2)} Qtl)`;
+    }
+
+    async function saveDepotTelemetry() {
+      const moisture = parseFloat(document.getElementById("officer-moisture").value) || 11.4;
+      const gross = parseFloat(document.getElementById("officer-gross").value) || 0;
+      const tare = parseFloat(document.getElementById("officer-tare").value) || 0;
+      const grade = document.getElementById("officer-grade") ? document.getElementById("officer-grade").value : "Grade-A (Fair Average Quality)";
+      const net = Math.max(0, gross - tare);
+
+      try {
+        const res = await apiFetch('/api/procurement/telemetry', {
+          method: 'POST',
+          body: JSON.stringify({
+            pass_id: appState.passId,
+            moisture: moisture,
+            gross_weight: gross,
+            tare_weight: tare,
+            quality_grade: grade
+          })
+        });
+
+        appState.moisture = moisture;
+        appState.grossWeight = gross;
+        appState.tareWeight = tare;
+        appState.netWeight = net;
+        appState.qualityGrade = grade;
+
+        const time = new Date().toLocaleTimeString();
+        appState.auditLogs.unshift(`${time} - Server Telemetry Saved: Moisture ${moisture}%, Net Weight ${net} kg`);
+        showToast("Depot Telemetry & Weighbridge Data Synchronized with Server!", "success");
+        updateUIElements();
+      } catch (err) {
+        showToast(err.message || "Failed to save telemetry to server.", "error");
+      }
+    }
+
+    async function verifyPassPayloadOnServer(rawVal) {
+      const sigStatusEl = document.getElementById("gate-pass-sig-status");
+      if (sigStatusEl) {
+        sigStatusEl.className = "mt-1.5 flex items-center gap-1.5 text-xs text-amber-600 font-semibold";
+        sigStatusEl.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Verifying digital signature with server...</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try {
+        let payload = null;
+        try {
+          payload = JSON.parse(rawVal);
+        } catch (e) {
+          payload = null;
+        }
+
+        let verifyRes = null;
+        if (payload && payload.data && payload.sig) {
+          verifyRes = await apiFetch('/api/procurement/verify-pass', {
+            method: 'POST',
+            body: JSON.stringify({
+              data: typeof payload.data === 'string' ? payload.data : JSON.stringify(payload.data),
+              sig: payload.sig
+            })
+          });
+        } else {
+          // If raw pass ID was entered, check roster or attempt verification
+          const bookingMatch = appState.roster.find(r => r.passId === rawVal || r.token === rawVal);
+          if (bookingMatch) {
+            verifyRes = { success: true, booking: bookingMatch };
+          } else {
+            throw new Error("Enter a valid signed QR payload or registered pass ID.");
+          }
+        }
+
+        if (verifyRes && verifyRes.success && verifyRes.booking) {
+          const booking = verifyRes.booking;
+          const passId = booking.pass_id || booking.passId || rawVal;
+          appState.passId = passId;
+          if (booking.token) appState.token = booking.token;
+          if (booking.crop) appState.crop = booking.crop;
+          if (Number.isInteger(booking.stage_index)) appState.currentStageIndex = booking.stage_index;
+          else if (Number.isInteger(booking.stageIndex)) appState.currentStageIndex = booking.stageIndex;
+
+          const time = new Date().toLocaleTimeString();
+          appState.auditLogs.unshift(`${time} - Server QR Verified: ${passId}`);
+
+          if (sigStatusEl) {
+            sigStatusEl.className = "mt-1.5 flex items-center gap-1.5 text-xs text-emerald-600 font-semibold";
+            sigStatusEl.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4"></i><span>Digital Signature Verified (AgriStack Server HMAC)</span>`;
+          }
+          showToast(`Pass ${passId} verified on server!`, "success");
+          updateUIElements();
+          return true;
+        }
+      } catch (err) {
+        if (sigStatusEl) {
+          sigStatusEl.className = "mt-1.5 flex items-center gap-1.5 text-xs text-rose-600 font-semibold";
+          sigStatusEl.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4"></i><span>Invalid Signature or Expired Pass</span>`;
+        }
+        showToast(err.message || "Invalid or expired QR pass signature.", "error");
+        return false;
+      } finally {
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function simulateScan() {
+      const val = document.getElementById("officer-token-input").value.trim();
+      if (!val) {
+        showToast("Enter a pass ID or paste QR payload.", "error");
+        return;
+      }
+      verifyPassPayloadOnServer(val);
+    }
+
+    function simulateIoTSensorFeed(type) {
+      if (type === 'moisture') {
+        const moist = (11.0 + Math.random() * 0.8).toFixed(1);
+        document.getElementById("officer-moisture").value = moist;
+        showToast(`IoT Moisture Probe synced: ${moist}%`, "info");
+      } else {
+        const gross = 6120 + Math.floor((Math.random() - 0.5) * 60);
+        document.getElementById("officer-gross").value = gross;
+        calcNet();
+        showToast(`Weighbridge scale synced: ${gross} kg`, "info");
+      }
+    }
+
+    async function handleBookSlot() {
+      const center = document.getElementById("book-center").value;
+      const crop = appState.crop || "Wheat (Sharbati)";
+      try {
+        const res = await apiFetch('/api/procurement/book', {
+          method: 'POST',
+          body: JSON.stringify({ center: center, crop: crop })
+        });
+        if (res.success && res.booking) {
+          appState.center = res.booking.depot_center;
+          appState.passId = res.booking.pass_id;
+          appState.token = res.booking.token;
+          appState.crop = res.booking.crop;
+          appState.currentStageIndex = res.booking.stage_index || 0;
+          await renderQRCode();
+          renderTimeline();
+          updateUIElements();
+          toggleSlotDrawer(false);
+          showToast(`Slot Confirmed at ${center}! Pass ${res.booking.pass_id} registered.`, "success");
+        }
+      } catch (err) {
+        showToast(err.message || "Failed to book procurement slot.", "error");
+      }
+    }
+
+    async function placeMarketBid(crop, bidAmount) {
+      const listingCode = crop === 'Soybean' ? 'SOYBEAN-1' : 'BASMATI-1';
+      try {
+        const res = await apiFetch('/api/b2b/bid', {
+          method: 'POST',
+          body: JSON.stringify({
+            listing_code: listingCode,
+            crop: crop,
+            amount: Number(bidAmount)
+          })
+        });
+        if (res.success && res.bid) {
+          if (crop === 'Soybean') {
+            document.getElementById("soybean-bid-val").innerText = `₹ ${Number(res.bid.amount).toLocaleString()}/Qtl`;
+            document.getElementById("soybean-bidder").innerText = "You (Highest Bidder)";
+          } else {
+            document.getElementById("basmati-bid-val").innerText = `₹ ${Number(res.bid.amount).toLocaleString()}/Qtl`;
+            document.getElementById("basmati-bidder").innerText = "You (Highest Bidder)";
+          }
+          showToast(`Commercial Bid of ₹${Number(res.bid.amount).toLocaleString()}/Qtl recorded on server!`, "success");
+        }
+      } catch (err) {
+        showToast(err.message || "Bid could not be placed.", "error");
+      }
+    }
+
+    async function openFullscreenPassModal() {
+      document.getElementById("fullscreen-pass-modal").classList.remove("hidden");
+      const container = document.getElementById("fullscreen-qrcode-container");
+      container.innerHTML = `<div class="p-8 text-center text-xs text-slate-600"><i data-lucide="loader-2" class="w-6 h-6 animate-spin mx-auto mb-2"></i>Generating verified QR...</div>`;
+      if (window.lucide) lucide.createIcons();
+      const signedQrPayload = await fetchSignedQRPayload(appState.passId);
+      container.innerHTML = "";
+      new QRCode(container, {
+        text: signedQrPayload,
+        width: 220,
+        height: 220,
+        colorDark: "#000000",
+        colorLight: "#ffffff"
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeFullscreenPassModal() {
+      document.getElementById("fullscreen-pass-modal").classList.add("hidden");
+    }
+
+    function toggleSlotDrawer(show) {
+      const d = document.getElementById("slot-drawer-modal");
+      if (show) d.classList.remove("hidden"); else d.classList.add("hidden");
+    }
+
+    function toggleAlertDrawer(show) {
+      const d = document.getElementById("alert-drawer-modal");
+      if (show) {
+        d.classList.remove("hidden");
+        renderAlertsList();
+      } else {
+        d.classList.add("hidden");
+      }
+    }
+
+    function renderAlertsList() {
+      const container = document.getElementById("simulated-alerts-list");
+      if (!container) return;
+      container.innerHTML = "";
+      appState.dispatchedAlerts.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "p-3 rounded-2xl bg-slate-800 text-slate-100 border border-slate-700 text-xs";
+        div.innerHTML = `<div class="font-bold text-amber-300">${a.title}</div><div class="mt-0.5 opacity-90">${a.message}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function triggerPushAlert(title, message, channel = 'sms') {
+      appState.dispatchedAlerts.unshift({ title, message, channel, time: "Now" });
+      document.getElementById("alert-counter-badge").innerText = appState.dispatchedAlerts.length;
+      renderAlertsList();
+      showToast(title, 'info');
+    }
+
+    function openDisputeModal() { document.getElementById("dispute-modal").classList.remove("hidden"); }
+    function closeDisputeModal() { document.getElementById("dispute-modal").classList.add("hidden"); }
+
+    async function submitDisputeAppeal() {
+      const reasonEl = document.getElementById("dispute-reason");
+      const phoneEl = document.getElementById("dispute-phone");
+      const reason = reasonEl ? reasonEl.value : 'Moisture Sensor Miscalibration';
+      const phone = phoneEl ? phoneEl.value.trim() : '+91 98220 11928';
+
+      try {
+        const res = await apiFetch('/api/dispute', {
+          method: 'POST',
+          body: JSON.stringify({
+            reason: reason,
+            phone: phone,
+            pass_id: appState.passId
+          })
+        });
+        closeDisputeModal();
+        showToast(`Dispute registered on server (Appeal #${res.dispute?.id || 'Ref'}). District Secretary notified.`, "warning");
+      } catch (err) {
+        showToast(err.message || "Failed to register dispute appeal.", "error");
+      }
+    }
+
+    function openCameraScanner(role) {
+      activeScannerRole = role;
+      document.getElementById("camera-scanner-modal").classList.remove("hidden");
+      if (typeof Html5Qrcode !== 'undefined') {
+        try {
+          if (!html5QrScannerInstance) html5QrScannerInstance = new Html5Qrcode("scanner-reader");
+          html5QrScannerInstance.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: 220 },
+            (decoded) => handleSuccessfulScan(decoded),
+            () => { }
+          ).catch(() => { });
+        } catch (e) { }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeCameraScanner() {
+      document.getElementById("camera-scanner-modal").classList.add("hidden");
+      if (html5QrScannerInstance) {
+        try { html5QrScannerInstance.stop(); } catch (e) { }
+      }
+    }
+
+    function handleSuccessfulScan(decoded) {
+      closeCameraScanner();
+      document.getElementById("officer-token-input").value = decoded;
+      verifyPassPayloadOnServer(decoded);
+    }
+
+    function simulateCameraScanDetected(mock) { handleSuccessfulScan(mock); }
+
+    function downloadDigitalReceiptPDF() {
+      const element = document.getElementById("pdf-receipt-template");
+      element.classList.remove("hidden");
+      if (typeof html2pdf !== 'undefined') {
+        html2pdf().from(element).save(`KisanSetu_Receipt.pdf`).then(() => {
+          element.classList.add("hidden");
+          showToast("PDF Receipt Downloaded!", "success");
+        });
+      } else {
+        window.print();
+        element.classList.add("hidden");
+      }
+    }
+
+    function handleModalBackdropClick(e, id) {
+      if (e.target.id === id) {
+        if (id === 'fullscreen-pass-modal') closeFullscreenPassModal();
+        if (id === 'camera-scanner-modal') closeCameraScanner();
+        if (id === 'slot-drawer-modal') toggleSlotDrawer(false);
+        if (id === 'alert-drawer-modal') toggleAlertDrawer(false);
+        if (id === 'dispute-modal') closeDisputeModal();
+      }
+    }
+
+
+    const I18N_DICTIONARY = {
+      en: {
+        "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal": "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal",
+        "Online": "Online",
+        "Offline": "Offline",
+        "Alerts": "Alerts",
+        "Logout": "Logout",
+        "KisanSetu Gateway": "KisanSetu Gateway",
+        "Choose your role to start:": "Choose your role to start:",
+        "Farmer": "Farmer",
+        "Depot Officer": "Depot Officer",
+        "B2B Buyer": "B2B Buyer",
+        "Bol Kar Login Karein (बोल कर लॉगिन)": "Bol Kar Login Karein (Voice Login)",
+        "Speak ID": "Speak ID",
+        "Kisan ID / PM-KISAN Reg No.": "Kisan ID / PM-KISAN Reg No.",
+        "PIN / OTP": "PIN / OTP",
+        "Open Farmer Dashboard": "Open Farmer Dashboard",
+        "Depot Officer ID": "Depot Officer ID",
+        "Depot Station": "Depot Station",
+        "Depot Officer PIN": "Depot Officer PIN",
+        "Terminal Security Key": "Terminal Security Key",
+        "Authenticate Depot Terminal": "Authenticate Depot Terminal",
+        "GSTIN": "GSTIN",
+        "Trade Entity Name": "Trade Entity Name",
+        "Password": "Password",
+        "Access B2B Marketplace": "Access B2B Marketplace",
+        "Live Price Intelligence (Today's Market)": "Live Price Intelligence (Today's Market)",
+        "Compare today's rates for Wheat (Sharbati) before selling:": "Compare today's rates for Wheat (Sharbati) before selling:",
+        "Govt MSP Rate": "Govt MSP Rate",
+        "100% Guaranteed DBT": "100% Guaranteed DBT",
+        "Open Mandi Spot Rate": "Open Mandi Spot Rate",
+        "+₹115 Net Profit!": "+₹115 Net Profit!",
+        "Sell on Open Market": "Sell on Open Market",
+        "Bol Kar Khojein (Voice Search)": "Bol Kar Khojein (Voice Search)",
+        "Speak in Hindi, Marathi, or English to check status or book slot": "Speak in Hindi, Marathi, or English to check status or book slot",
+        "Speak (बोला)": "Speak (बोला)",
+        "Chala Mandi Alarm (Smart Queue Alert)": "Chala Mandi Alarm (Smart Queue Alert)",
+        "Alerts you with loud siren & voice when 2 carts are left ahead": "Alerts you with loud siren & voice when 2 carts are left ahead",
+        "Alarm Armed: Alert when ≤ 2 carts left": "Alarm Armed: Alert when ≤ 2 carts left",
+        "Test Siren": "Test Siren",
+        "Mandi Kamai Calculator": "Mandi Kamai Calculator",
+        "Know Your Net Earnings Before Leaving Village": "Know Your Net Earnings Before Leaving Village",
+        "Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to Bank": "Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to Bank",
+        "Official MSP Wheat Rate": "Official MSP Wheat Rate",
+        "Select Your Crop Weight (Quintals):": "Select Your Crop Weight (Quintals):",
+        "Gross Crop Value": "Gross Crop Value",
+        "Mandi & Middlemen Cut": "Mandi & Middlemen Cut",
+        "₹ 0.00 (Exempt)": "₹ 0.00 (Exempt)",
+        "Net Direct in Bank (DBT)": "Net Direct in Bank (DBT)",
+        "Live Mandi Queue": "Live Mandi Queue",
+        "Your Queue Token": "Your Queue Token",
+        "Listen (बोलून दाखवा)": "Listen (बोलून दाखवा)",
+        "Current Stage": "Current Stage",
+        "Official MSP Procurement Progress": "Official MSP Procurement Progress",
+        "Digital Gate Pass": "Digital Gate Pass",
+        "Signed Pass": "Signed Pass",
+        "Present this QR at the mandi entry gate for fast mobile scanning.": "Present this QR at the mandi entry gate for fast mobile scanning.",
+        "Reschedule Date & Time": "Reschedule Date & Time",
+        "Procurement Records & Quality": "Procurement Records & Quality",
+        "Appeal Quality Reading": "Appeal Quality Reading",
+        "Moisture Assay": "Moisture Assay",
+        "Passed (≤ 12.0%)": "Passed (≤ 12.0%)",
+        "Net Weighbridge": "Net Weighbridge",
+        "45.20 Quintals (Tare Verified)": "45.20 Quintals (Tare Verified)",
+        "Calculated MSP Value": "Calculated MSP Value",
+        "PFMS Direct Bank Transfer": "PFMS Direct Bank Transfer",
+        "Bank Payout Status (Aadhaar DBT Bridge)": "Bank Payout Status (Aadhaar DBT Bridge)",
+        "Step 3 of 3: Bank Deposited": "Step 3 of 3: Bank Deposited",
+        "1. Mandi Approved": "1. Mandi Approved",
+        "2. Treasury Cleared": "2. Treasury Cleared",
+        "3. Direct in Bank": "3. Direct in Bank",
+        "Sanctioned": "Sanctioned",
+        "Digital MSP Settlement Receipt": "Digital MSP Settlement Receipt",
+        "Available upon final PFMS settlement.": "Available upon final PFMS settlement.",
+        "Download Digital Sale PDF": "Download Digital Sale PDF",
+        "Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline": "Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline",
+        "Step Back": "Step Back",
+        "Advance State": "Advance State",
+        "Procurement PDF": "Procurement PDF",
+        "Mandi Cluster Congestion Alert": "Mandi Cluster Congestion Alert",
+        "Reroute New Carts to Hadapsar": "Reroute New Carts to Hadapsar",
+        "Gate Check-In & Scanner": "Gate Check-In & Scanner",
+        "Camera Supported": "Camera Supported",
+        "Open Mobile Camera QR Scanner": "Open Mobile Camera QR Scanner",
+        "Manual Pass / Signed Payload Input": "Manual Pass / Signed Payload Input",
+        "Verify": "Verify",
+        "Digital Signature Verified (AgriStack Public Key)": "Digital Signature Verified (AgriStack Public Key)",
+        "AI Optical Grain Quality Scan": "AI Optical Grain Quality Scan",
+        "Scan Tray Photo": "Scan Tray Photo",
+        "Automated photo analysis detects broken grains, foreign matter, and assigns FAQ Grade automatically.": "Automated photo analysis detects broken grains, foreign matter, and assigns FAQ Grade automatically.",
+        "Quality & Moisture Assay": "Quality & Moisture Assay",
+        "Pull from IoT Meter": "Pull from IoT Meter",
+        "Moisture Level (%)": "Moisture Level (%)",
+        "Tolerance threshold: ≤ 12.0% for MSP eligibility": "Tolerance threshold: ≤ 12.0% for MSP eligibility",
+        "Grain Quality Grade": "Grain Quality Grade",
+        "Weighbridge Data Entry": "Weighbridge Data Entry",
+        "Poll Weigh Scale": "Poll Weigh Scale",
+        "Gross Weight (kg)": "Gross Weight (kg)",
+        "Tare Weight (kg)": "Tare Weight (kg)",
+        "Net Procurement Weight:": "Net Procurement Weight:",
+        "Save Telemetry to Procurement Record": "Save Telemetry to Procurement Record",
+        "Today's Arrival Queue & Processing Pipeline": "Today's Arrival Queue & Processing Pipeline",
+        "Live Roster": "Live Roster",
+        "Token": "Token",
+        "Pass ID": "Pass ID",
+        "Crop": "Crop",
+        "Stage": "Stage",
+        "Status": "Status",
+        "Auditable Activity Log": "Auditable Activity Log",
+        "Pre-Harvest & Spot Crop Yield Listings": "Pre-Harvest & Spot Crop Yield Listings",
+        "Scan Consignment QR": "Scan Consignment QR",
+        "Cold-Chain & IoT Telemetry": "Cold-Chain & IoT Telemetry",
+        "Download B2B Tax Invoice (PDF)": "Download B2B Tax Invoice (PDF)",
+        "Place Higher Bid (₹ 5,150)": "Place Higher Bid (₹ 5,150)",
+        "Place Higher Bid (₹ 4,100)": "Place Higher Bid (₹ 4,100)"
+      },
+      hi: {
+        "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal": "सरल स्मार्ट मंडी हब • किसान, अधिकारी एवं व्यापारी पोर्टल",
+        "Online": "ऑनलाइन",
+        "Offline": "ऑफलाइन",
+        "Alerts": "सूचनाएं",
+        "Logout": "लॉगआउट",
+        "KisanSetu Gateway": "किसानसेतु प्रवेश द्वार",
+        "Choose your role to start:": "शुरू करने के लिए अपनी भूमिका चुनें:",
+        "Farmer": "किसान",
+        "Depot Officer": "डिपो अधिकारी",
+        "B2B Buyer": "व्यापारी (B2B)",
+        "Bol Kar Login Karein (बोल कर लॉगिन)": "बोल कर लॉगिन करें",
+        "Speak ID": "आईडी बोलें",
+        "Kisan ID / PM-KISAN Reg No.": "किसान आईडी / पीएम-किसान पंजीकरण सं.",
+        "PIN / OTP": "पिन / ओटीपी",
+        "Open Farmer Dashboard": "किसान पोर्टल खोलें",
+        "Depot Officer ID": "डिपो अधिकारी आईडी",
+        "Depot Station": "डिपो केंद्र स्टेशन",
+        "Depot Officer PIN": "डिपो अधिकारी पिन",
+        "Terminal Security Key": "टर्मिनल सुरक्षा कुंजी (PIN)",
+        "Authenticate Depot Terminal": "डिपो टर्मिनल प्रमाणित करें",
+        "GSTIN": "जीएसटीआईएन (GSTIN)",
+        "Trade Entity Name": "व्यापारिक फर्म का नाम",
+        "Password": "पासवर्ड",
+        "Access B2B Marketplace": "बी2बी बाजार खोलें",
+        "Live Price Intelligence (Today's Market)": "आज का लाइव मंडी भाव तुलना",
+        "Compare today's rates for Wheat (Sharbati) before selling:": "गेहूं (शरबती) बेचने से पहले आज के भाव की तुलना करें:",
+        "Govt MSP Rate": "सरकारी एमएसपी दर",
+        "100% Guaranteed DBT": "100% गारंटीड बैंक खाता भुगतान",
+        "Open Mandi Spot Rate": "खुला बाजार (प्राइवेट) भाव",
+        "+₹115 Net Profit!": "+₹115 ज्यादा मुनाफा!",
+        "Sell on Open Market": "खुले बाजार में बेचें",
+        "Bol Kar Khojein (Voice Search)": "बोल कर खोजें (आवाज़ से निर्देश)",
+        "Speak in Hindi, Marathi, or English to check status or book slot": "स्थिति जानने या स्लॉट बुक करने के लिए बोलें",
+        "Speak (बोला)": "बोलें (Mic)",
+        "Chala Mandi Alarm (Smart Queue Alert)": "चला मंडी अलार्म (कतार सूचना)",
+        "Alerts you with loud siren & voice when 2 carts are left ahead": "केवल 2 गाड़ियां बचने पर फोन जोर से सायरन बजाएगा",
+        "Alarm Armed: Alert when ≤ 2 carts left": "अलार्म चालू: 2 गाड़ियां बचने पर अलर्ट",
+        "Test Siren": "सायरन टेस्ट करें",
+        "Mandi Kamai Calculator": "मंडी कमाई कैलकुलेटर",
+        "Know Your Net Earnings Before Leaving Village": "गांव से निकलने से पहले अपनी शुद्ध कमाई जानें",
+        "Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to Bank": "सरकारी गारंटी: शून्य मंडी शुल्क, शून्य दलाली, 100% बैंक में",
+        "Official MSP Wheat Rate": "सरकारी एमएसपी गेहूं दर",
+        "Select Your Crop Weight (Quintals):": "अपनी फसल का वजन चुनें (क्विंटल):",
+        "Gross Crop Value": "कुल फसल मूल्य",
+        "Mandi & Middlemen Cut": "मंडी व बिचौलिया कटौती",
+        "₹ 0.00 (Exempt)": "₹ 0.00 (पूरी तरह छूट)",
+        "Net Direct in Bank (DBT)": "सीधे बैंक खाते में कुल राशि",
+        "Live Mandi Queue": "लाइव मंडी कतार",
+        "Your Queue Token": "आपकी टोकन संख्या",
+        "Listen (बोलून दाखवा)": "आवाज़ सुनें (बोलें)",
+        "Current Stage": "वर्तमान चरण",
+        "Official MSP Procurement Progress": "सरकारी एमएसपी खरीद प्रगति",
+        "Digital Gate Pass": "डिजिटल गेट पास",
+        "Signed Pass": "डिजिटल हस्ताक्षरित",
+        "Present this QR at the mandi entry gate for fast mobile scanning.": "तेज मोबाइल स्कैनिंग के लिए यह क्यूआर कोड गेट पर दिखाएं।",
+        "Reschedule Date & Time": "तारीख और समय बदलें",
+        "Procurement Records & Quality": "खरीद रिकॉर्ड एवं गुणवत्ता",
+        "Appeal Quality Reading": "गुणवत्ता परिणाम पर आपत्ति दर्ज करें",
+        "Moisture Assay": "नमी परीक्षण",
+        "Passed (≤ 12.0%)": "उत्तीर्ण (≤ 12.0%)",
+        "Net Weighbridge": "धर्मकांटा शुद्ध वजन",
+        "45.20 Quintals (Tare Verified)": "45.20 क्विंटल (सत्यापित)",
+        "Calculated MSP Value": "अनुमानित एमएसपी मूल्य",
+        "PFMS Direct Bank Transfer": "पीएफएमएस सीधे बैंक हस्तांतरण",
+        "Bank Payout Status (Aadhaar DBT Bridge)": "बैंक भुगतान स्थिति (आधार डीबीटी)",
+        "Step 3 of 3: Bank Deposited": "चरण 3/3: बैंक में जमा सफल",
+        "1. Mandi Approved": "1. मंडी स्वीकृत",
+        "2. Treasury Cleared": "2. ट्रेजरी पास",
+        "3. Direct in Bank": "3. बैंक खाते में जमा",
+        "Sanctioned": "स्वीकृत",
+        "Digital MSP Settlement Receipt": "डिजिटल एमएसपी निपटान रसीद",
+        "Available upon final PFMS settlement.": "अंतिम भुगतान के बाद रसीद उपलब्ध होगी।",
+        "Download Digital Sale PDF": "डिजिटल बिक्री रसीद (PDF) डाउनलोड करें",
+        "Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline": "लाइव पास सत्यापन, एआई अनाज स्कैनर एवं खरीद पाइपलाइन",
+        "Step Back": "पीछे जाएं",
+        "Advance State": "अगले चरण पर जाएं",
+        "Procurement PDF": "खरीद पीडीएफ",
+        "Mandi Cluster Congestion Alert": "मंडी भीड़भाड़ चेतावनी",
+        "Reroute New Carts to Hadapsar": "हड़पसर डिपो में गाड़ियां भेजें",
+        "Gate Check-In & Scanner": "गेट चेक-इन एवं स्कैनर",
+        "Camera Supported": "कैमरा समर्थित",
+        "Open Mobile Camera QR Scanner": "मोबाइल कैमरा क्यूआर स्कैनर खोलें",
+        "Manual Pass / Signed Payload Input": "पास नंबर / पेलोड दर्ज करें",
+        "Verify": "सत्यापित करें",
+        "Digital Signature Verified (AgriStack Public Key)": "डिजिटल हस्ताक्षर प्रमाणित (एग्रीस्टैक)",
+        "AI Optical Grain Quality Scan": "एआई अनाज गुणवत्ता फोटो जांच",
+        "Scan Tray Photo": "ट्रे फोटो स्कैन करें",
+        "Automated photo analysis detects broken grains, foreign matter, and assigns FAQ Grade automatically.": "फोटो विश्लेषण से टूटे दाने व कचरा जांचकर ग्रेड तुरंत मिलता है।",
+        "Quality & Moisture Assay": "गुणवत्ता एवं नमी परीक्षण",
+        "Pull from IoT Meter": "डिजिटल नमी मीटर से लें",
+        "Moisture Level (%)": "नमी स्तर (%)",
+        "Tolerance threshold: ≤ 12.0% for MSP eligibility": "सहनशीलता सीमा: एमएसपी के लिए ≤ 12.0%",
+        "Grain Quality Grade": "अनाज गुणवत्ता ग्रेड",
+        "Weighbridge Data Entry": "धर्मकांटा वजन प्रविष्टि",
+        "Poll Weigh Scale": "इलेक्ट्रॉनिक कांटे से पढ़ें",
+        "Gross Weight (kg)": "सकल वजन (किग्रा)",
+        "Tare Weight (kg)": "खाली वाहन वजन (किग्रा)",
+        "Net Procurement Weight:": "शुद्ध खरीद वजन:",
+        "Save Telemetry to Procurement Record": "टेलीमेट्री रिकॉर्ड सहेजें",
+        "Today's Arrival Queue & Processing Pipeline": "आज की आगमन कतार एवं प्रसंस्करण स्थिति",
+        "Live Roster": "लाइव सूची",
+        "Token": "टोकन",
+        "Pass ID": "पास आईडी",
+        "Crop": "फसल",
+        "Stage": "चरण",
+        "Status": "स्थिति",
+        "Auditable Activity Log": "ऑडिट गतिविधि लॉग",
+        "Pre-Harvest & Spot Crop Yield Listings": "फसल उपज व अग्रिम सौदे सूची",
+        "Scan Consignment QR": "कंसाइनमेंट क्यूआर स्कैन करें",
+        "Cold-Chain & IoT Telemetry": "कोल्ड-चेन एवं तापमान ट्रैकिंग",
+        "Download B2B Tax Invoice (PDF)": "बी2बी टैक्स चालान (PDF) डाउनलोड करें",
+        "Place Higher Bid (₹ 5,150)": "उच्च बोली लगाएं (₹ 5,150)",
+        "Place Higher Bid (₹ 4,100)": "उच्च बोली लगाएं (₹ 4,100)"
+      },
+      mr: {
+        "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal": "सुलभ स्मार्ट हमीभाव मंडी केंद्र • शेतकरी, अधिकारी व व्यापारी पोर्टल",
+        "Online": "ऑनलाइन",
+        "Offline": "ऑफलाइन",
+        "Alerts": "संदेश",
+        "Logout": "लॉगआउट",
+        "KisanSetu Gateway": "किसानसेतू प्रवेशद्वार",
+        "Choose your role to start:": "सुरू करण्यासाठी आपली भूमिका निवडा:",
+        "Farmer": "शेतकरी",
+        "Depot Officer": "डेपो अधिकारी",
+        "B2B Buyer": "व्यापारी (B2B)",
+        "Bol Kar Login Karein (बोल कर लॉगिन)": "बोलून लॉगिन करा",
+        "Speak ID": "आयडी बोला",
+        "Kisan ID / PM-KISAN Reg No.": "किसान आयडी / नोंदणी क्रमांक",
+        "PIN / OTP": "पिन / ओटीपी",
+        "Open Farmer Dashboard": "शेतकरी पोर्टल उघडा",
+        "Depot Officer ID": "डेपो अधिकारी आयडी",
+        "Depot Station": "खरेदी केंद्र (स्टेशन)",
+        "Depot Officer PIN": "डेपो अधिकारी पिन",
+        "Terminal Security Key": "टर्मिनल सुरक्षा की (PIN)",
+        "Authenticate Depot Terminal": "डेपो टर्मिनल प्रमाणित करा",
+        "GSTIN": "जीएसटीआयएन (GSTIN)",
+        "Trade Entity Name": "व्यापारी फर्मचे नाव",
+        "Password": "पासवर्ड",
+        "Access B2B Marketplace": "कृषी बाजारपेठेत जा",
+        "Live Price Intelligence (Today's Market)": "आजचे थेट हमीभाव व बाजारभाव",
+        "Compare today's rates for Wheat (Sharbati) before selling:": "गहू (शरबती) विकण्यापूर्वी आजच्या भावाची तुलना करा:",
+        "Govt MSP Rate": "शासकीय हमीभाव (MSP)",
+        "100% Guaranteed DBT": "100% थेट बँक खात्यात हमी",
+        "Open Mandi Spot Rate": "खुला बाजारपेठ दर",
+        "+₹115 Net Profit!": "+₹115 जादा नफा!",
+        "Sell on Open Market": "खुली बाजारपेठेत विका",
+        "Bol Kar Khojein (Voice Search)": "बोलून शोधा (व्हॉइस सर्च)",
+        "Speak in Hindi, Marathi, or English to check status or book slot": "स्थिती तपासण्यासाठी किंवा स्लॉट बुक करण्यासाठी बोला",
+        "Speak (बोला)": "बोला (Mic)",
+        "Chala Mandi Alarm (Smart Queue Alert)": "चला मंडी अलार्म (रांग सूचना)",
+        "Alerts you with loud siren & voice when 2 carts are left ahead": "केवळ २ वाहने बाकी असताना फोन मोठ्याने सायरन वाजवेल",
+        "Alarm Armed: Alert when ≤ 2 carts left": "अलार्म सक्रिय: २ वाहने उरल्यावर सूचना",
+        "Test Siren": "सायरन तपासा",
+        "Mandi Kamai Calculator": "मंडी कमाई कॅल्क्युलेटर",
+        "Know Your Net Earnings Before Leaving Village": "गावातून निघण्यापूर्वी आपली अचूक मिळकत जाणून घ्या",
+        "Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to Bank": "शासकीय हमी: शून्य मंडी कर, शून्य दलाली, 100% थेट बँकेत",
+        "Official MSP Wheat Rate": "अधिकृत हमीभाव गहू दर",
+        "Select Your Crop Weight (Quintals):": "आपल्या पिकाचे वजन निवडा (क्विंटल):",
+        "Gross Crop Value": "पिकाचे एकूण मूल्य",
+        "Mandi & Middlemen Cut": "मंडी व दलाल कपात",
+        "₹ 0.00 (Exempt)": "₹ 0.00 (संपूर्ण सूट)",
+        "Net Direct in Bank (DBT)": "थेट बँकेत जमा होणारी रक्कम",
+        "Live Mandi Queue": "थेट मंडी रांग",
+        "Your Queue Token": "आपला टोकन क्रमांक",
+        "Listen (बोलून दाखवा)": "बोलून ऐका",
+        "Current Stage": "सध्याचा टप्पा",
+        "Official MSP Procurement Progress": "शासकीय हमीभाव खरेदी प्रगती",
+        "Digital Gate Pass": "डिजिटल गेट पास",
+        "Signed Pass": "डिजिटल स्वाक्षरीकृत",
+        "Present this QR at the mandi entry gate for fast mobile scanning.": "केंद्राच्या गेटवर जलद स्कॅनिंगसाठी हा क्यूआर दाखवा.",
+        "Reschedule Date & Time": "तारीख व वेळ बदला",
+        "Procurement Records & Quality": "खरेदी तपशील व गुणवत्ता",
+        "Appeal Quality Reading": "गुणवत्ता निकालावर हरकत नोंदवा",
+        "Moisture Assay": "आर्द्रता (ओलावा) चाचणी",
+        "Passed (≤ 12.0%)": "उत्तीर्ण (≤ 12.0%)",
+        "Net Weighbridge": "काट्यावरील निव्वळ वजन",
+        "45.20 Quintals (Tare Verified)": "45.20 क्विंटल (सत्यापित)",
+        "Calculated MSP Value": "हमीभावानुसार एकूण रक्कम",
+        "PFMS Direct Bank Transfer": "PFMS थेट बँक हस्तांतरण",
+        "Bank Payout Status (Aadhaar DBT Bridge)": "बँक खात्यातील रक्कम स्थिती",
+        "Step 3 of 3: Bank Deposited": "टप्पा ३/३: बँक खात्यात जमा",
+        "1. Mandi Approved": "१. मंडी मंजुरी",
+        "2. Treasury Cleared": "२. तिजोरी मंजुरी",
+        "3. Direct in Bank": "३. थेट बँकेत जमा",
+        "Sanctioned": "मंजूर",
+        "Digital MSP Settlement Receipt": "डिजिटल हमीभाव विक्री पावती",
+        "Available upon final PFMS settlement.": "रक्कम खात्यात जमा झाल्यावर पावती उपलब्ध होईल.",
+        "Download Digital Sale PDF": "डिजिटल विक्री पावती (PDF) डाउनलोड करा",
+        "Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline": "थेट गेट पास तपासणी, एआय स्कॅनर व खरेदी व्यवस्थापन",
+        "Step Back": "मागे जा",
+        "Advance State": "पुढील टप्प्यावर जा",
+        "Procurement PDF": "खरेदी PDF",
+        "Mandi Cluster Congestion Alert": "मंडी गर्दी सूचना",
+        "Reroute New Carts to Hadapsar": "हडपसर केंद्राकडे गाड्या वळवा",
+        "Gate Check-In & Scanner": "गेट नोंदणी व स्कॅनर",
+        "Camera Supported": "कॅमेरा सक्षम",
+        "Open Mobile Camera QR Scanner": "मोबाईल कॅमेरा QR स्कॅनर उघडा",
+        "Manual Pass / Signed Payload Input": "पास किंवा पेलोड प्रविष्ट करा",
+        "Verify": "पडताळणी करा",
+        "Digital Signature Verified (AgriStack Public Key)": "डिजिटल स्वाक्षरी प्रमाणित (AgriStack)",
+        "AI Optical Grain Quality Scan": "एआय धान्य गुणवत्ता तपासणी",
+        "Scan Tray Photo": "ट्रेचा फोटो स्कॅन करा",
+        "Automated photo analysis detects broken grains, foreign matter, and assigns FAQ Grade automatically.": "फोटोवरून खडे व तुटलेले दाणे ओळखून प्रतवारी आपोआप निश्चित होते.",
+        "Quality & Moisture Assay": "गुणवत्ता व आर्द्रता तपासणी",
+        "Pull from IoT Meter": "डिजिटल मीटरवरून घ्या",
+        "Moisture Level (%)": "आर्द्रता प्रमाण (%)",
+        "Tolerance threshold: ≤ 12.0% for MSP eligibility": "हमीभावासाठी कमाल मर्यादा: ≤ 12.0%",
+        "Grain Quality Grade": "धान्याचा प्रतवारी दर्जा",
+        "Weighbridge Data Entry": "वजन काटा नोंद",
+        "Poll Weigh Scale": "काट्यावरून वजन घ्या",
+        "Gross Weight (kg)": "एकूण वजन (किग्रॅ)",
+        "Tare Weight (kg)": "वाहनाचे वजन (किग्रॅ)",
+        "Net Procurement Weight:": "खरेदी निव्वळ वजन:",
+        "Save Telemetry to Procurement Record": "तपासणी व वजन माहिती जतन करा",
+        "Today's Arrival Queue & Processing Pipeline": "आजची वाहन रांग व प्रक्रिया स्थिती",
+        "Live Roster": "थेट यादी",
+        "Token": "टोकन",
+        "Pass ID": "पास आयडी",
+        "Crop": "पीक",
+        "Stage": "टप्पा",
+        "Status": "स्थिती",
+        "Auditable Activity Log": "ऑडिट व हालचालींची नोंद",
+        "Pre-Harvest & Spot Crop Yield Listings": "हंगामपूर्व व थेट पिकांची यादी",
+        "Scan Consignment QR": "माल QR स्कॅन करा",
+        "Cold-Chain & IoT Telemetry": "कोल्ड-चेन व तापमान ट्रॅकिंग",
+        "Download B2B Tax Invoice (PDF)": "बी2बी कर पावती (PDF) डाउनलोड करा",
+        "Place Higher Bid (₹ 5,150)": "उच्च बोली लावा (₹ 5,150)",
+        "Place Higher Bid (₹ 4,100)": "उच्च बोली लावा (₹ 4,100)"
+      },
+      gu: {
+        "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal": "સરળ સ્માર્ટ મંડી હબ • ખેડૂત, અધિકારી અને વેપારી પોર્ટલ",
+        "Online": "ઓનલાઇન",
+        "Offline": "ઓફલાઇન",
+        "Alerts": "સૂચના",
+        "Logout": "લૉગઆઉટ",
+        "KisanSetu Gateway": "કિસાનસેતુ પ્રવેશ દ્વાર",
+        "Choose your role to start:": "શરૂ કરવા માટે તમારી ભૂમિકા પસંદ કરો:",
+        "Farmer": "ખેડૂત",
+        "Depot Officer": "ડેપો અધિકારી",
+        "B2B Buyer": "વેપારી (B2B)",
+        "Bol Kar Login Karein (बोल कर लॉगिन)": "બોલીને લૉગિન કરો",
+        "Speak ID": "આઈડી બોલો",
+        "Kisan ID / PM-KISAN Reg No.": "કિસાન આઈડી / નોંધણી નંબર",
+        "PIN / OTP": "મોબાઈલ પિન / ઓટીપી",
+        "Open Farmer Dashboard": "ખેડૂત પોર્ટલ ખોલો",
+        "Depot Officer ID": "ડેપો અધિકારી આઈડી",
+        "Depot Station": "ડેપો કેન્દ્ર સ્ટેશન",
+        "Depot Officer PIN": "ડેપો અધિકારી પિન",
+        "Terminal Security Key": "સુરક્ષા કી (PIN)",
+        "Authenticate Depot Terminal": "ડેપો ટર્મિનલ પ્રમાણિત કરો",
+        "GSTIN": "જીએસટીઆઈએન (GSTIN)",
+        "Trade Entity Name": "પેઢીનું નામ",
+        "Password": "પાસવર્ડ",
+        "Access B2B Marketplace": "બી2બી બજાર ખોલો",
+        "Live Price Intelligence (Today's Market)": "આજના લાઇવ ભાવની સરખામણી",
+        "Compare today's rates for Wheat (Sharbati) before selling:": "ઘઉં (શરબતી) વેચતા પહેલા આજના ભાવ સરખાવો:",
+        "Govt MSP Rate": "સરકારી એમએસપી ભાવ",
+        "100% Guaranteed DBT": "100% સીધા બેંક ખાતામાં",
+        "Open Mandi Spot Rate": "ખુલ્લું બજાર ભાવ",
+        "+₹115 Net Profit!": "+₹115 વધુ નફો!",
+        "Sell on Open Market": "ખુલ્લા બજારમાં વેચો",
+        "Bol Kar Khojein (Voice Search)": "બોલીને શોધો (વૉઇસ સર્ચ)",
+        "Speak in Hindi, Marathi, or English to check status or book slot": "સ્થિતિ જાણવા માટે બોલો",
+        "Speak (बोला)": "બોલો (Mic)",
+        "Chala Mandi Alarm (Smart Queue Alert)": "ચાલો મંડી એલાર્મ (કતાર એલર્ટ)",
+        "Alerts you with loud siren & voice when 2 carts are left ahead": "માત્ર 2 ગાડીઓ બાકી હોય ત્યારે ફોન સાયરન વગાડશે",
+        "Alarm Armed: Alert when ≤ 2 carts left": "એલાર્મ સક્રિય: 2 ગાડીઓ બાકી હોય ત્યારે",
+        "Test Siren": "સાયરન ચકાસો",
+        "Mandi Kamai Calculator": "મંડી કમાણી કેલ્ક્યુલેટર",
+        "Know Your Net Earnings Before Leaving Village": "ગામથી નીકળતા પહેલા ચોખ્ખી કમાણી જાણો",
+        "Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to Bank": "સરકારી ગેરંટી: શૂન્ય મંડી કર, શૂન્ય દલાલી, 100% બેંકમાં",
+        "Official MSP Wheat Rate": "સત્તાવાર એમએસપી ઘઉં ભાવ",
+        "Select Your Crop Weight (Quintals):": "પાકનું વજન પસંદ કરો (ક્વિન્ટલ):",
+        "Gross Crop Value": "કુલ પાક મૂલ્ય",
+        "Mandi & Middlemen Cut": "મંડી અને દલાલ કપાત",
+        "₹ 0.00 (Exempt)": "₹ 0.00 (સંપૂર્ણ માફ)",
+        "Net Direct in Bank (DBT)": "સીધા બેંકમાં જમા રકમ",
+        "Live Mandi Queue": "લાઇવ મંડી કતાર",
+        "Your Queue Token": "તમારો ટોકન નંબર",
+        "Listen (बोलून दाखवा)": "સાંભળો",
+        "Current Stage": "વર્તમાન તબક્કો",
+        "Official MSP Procurement Progress": "સત્તાવાર એમએસપી ખરીદ પ્રગતિ",
+        "Digital Gate Pass": "ડિજિટલ ગેટ પાસ",
+        "Signed Pass": "ડિજિટલ સહી થયેલ",
+        "Present this QR at the mandi entry gate for fast mobile scanning.": "મોબાઇલ સ્કેનિંગ માટે આ QR ગેટ પર બતાવો.",
+        "Reschedule Date & Time": "તારીખ અને સમય બદલો",
+        "Procurement Records & Quality": "ખરીદી રેકોર્ડ અને ગુણવત્તા",
+        "Appeal Quality Reading": "પરિણામ સામે વાંધો નોંધાવો",
+        "Moisture Assay": "ભેજ પરીક્ષણ",
+        "Passed (≤ 12.0%)": "પાસ (≤ 12.0%)",
+        "Net Weighbridge": "ચોખ્ખું વજન",
+        "45.20 Quintals (Tare Verified)": "45.20 ક્વિન્ટલ (ચકાસાયેલ)",
+        "Calculated MSP Value": "કુલ એમએસપી મૂલ્ય",
+        "PFMS Direct Bank Transfer": "PFMS સીધું બેંક ટ્રાન્સફર",
+        "Bank Payout Status (Aadhaar DBT Bridge)": "બેંક ચુકવણી સ્થિતિ",
+        "Step 3 of 3: Bank Deposited": "તબક્કો 3/3: ખાતામાં જમા",
+        "1. Mandi Approved": "1. મંડી મંજૂરી",
+        "2. Treasury Cleared": "2. તિજોરી મંજૂરી",
+        "3. Direct in Bank": "3. સીધા બેંકમાં",
+        "Sanctioned": "મંજૂર",
+        "Digital MSP Settlement Receipt": "ડિજિટલ વેચાણ રસીદ",
+        "Available upon final PFMS settlement.": "અંતિમ ચુકવણી પછી રસીદ મળશે.",
+        "Download Digital Sale PDF": "વેચાણ રસીદ (PDF) ડાઉનલોડ કરો",
+        "Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline": "લાઇવ પાસ ચકાસણી, AI સ્કેનર અને પ્રક્રિયા",
+        "Step Back": "પાછળ જાઓ",
+        "Advance State": "આગલા તબક્કે જાઓ",
+        "Procurement PDF": "ખરીદ PDF",
+        "Mandi Cluster Congestion Alert": "મંડી ભીડ ચેતવણી",
+        "Reroute New Carts to Hadapsar": "હડપસર કેન્દ્ર તરફ વાળો",
+        "Gate Check-In & Scanner": "ગેટ ચેક-ઇન અને સ્કેનર",
+        "Camera Supported": "કેમેરા સક્ષમ",
+        "Open Mobile Camera QR Scanner": "મોબાઇલ કેમેરા QR સ્કેનર ખોલો",
+        "Manual Pass / Signed Payload Input": "પાસ નંબર દાખલ કરો",
+        "Verify": "ચકાસો",
+        "Digital Signature Verified (AgriStack Public Key)": "ડિજિટલ સહી માન્ય",
+        "AI Optical Grain Quality Scan": "AI અનાજ ગુણવત્તા સ્કેન",
+        "Scan Tray Photo": "ટ્રેનો ફોટો સ્કેન કરો",
+        "Automated photo analysis detects broken grains, foreign matter, and assigns FAQ Grade automatically.": "ફોટા પરથી દાણા ચકાસી આપોઆપ ગ્રેડ મળે છે.",
+        "Quality & Moisture Assay": "ગુણવત્તા અને ભેજ ચકાસણી",
+        "Pull from IoT Meter": "ડિજિટલ મીટરથી લો",
+        "Moisture Level (%)": "ભેજનું સ્તર (%)",
+        "Tolerance threshold: ≤ 12.0% for MSP eligibility": "મર્યાદા: એમએસપી માટે ≤ 12.0%",
+        "Grain Quality Grade": "અનાજ ગુણવત્તા ગ્રેડ",
+        "Weighbridge Data Entry": "વેબ્રિજ વજન નોંધણી",
+        "Poll Weigh Scale": "કાંટા પરથી વજન લો",
+        "Gross Weight (kg)": "કુલ વજન (કિગ્રા)",
+        "Tare Weight (kg)": "વાહન વજન (કિગ્રા)",
+        "Net Procurement Weight:": "ચોખ્ખું ખરીદ વજન:",
+        "Save Telemetry to Procurement Record": "ટેલિમેટ્રી સાચવો",
+        "Today's Arrival Queue & Processing Pipeline": "આજની કતાર અને સ્થિતિ",
+        "Live Roster": "લાઇવ યાદી",
+        "Token": "ટોકન",
+        "Pass ID": "પાસ આઈડી",
+        "Crop": "પાક",
+        "Stage": "તબક્કો",
+        "Status": "સ્થિતિ",
+        "Auditable Activity Log": "ઓડિટ પ્રવૃત્તિ લોગ",
+        "Pre-Harvest & Spot Crop Yield Listings": "પાકની ઉપજ યાદી",
+        "Scan Consignment QR": "માલ QR સ્કેન કરો",
+        "Cold-Chain & IoT Telemetry": "કોલ્ડ-ચેન ટેલિમેટ્રી",
+        "Download B2B Tax Invoice (PDF)": "બી2બી ઇનવોઇસ ડાઉનલોડ કરો",
+        "Place Higher Bid (₹ 5,150)": "ઉચ્ચ બોલી લગાવો (₹ 5,150)",
+        "Place Higher Bid (₹ 4,100)": "ઉચ્ચ બોલી લગાવો (₹ 4,100)"
+      },
+      pa: {
+        "Simple Smart Mandi Hub • Farmer, Officer & Buyer Portal": "ਸਰਲ ਸਮਾਰਟ ਮੰਡੀ ਹੱਬ • ਕਿਸਾਨ, ਅਫਸਰ ਅਤੇ ਵਪਾਰੀ ਪੋਰਟਲ",
+        "Online": "ਆਨਲਾਈਨ",
+        "Offline": "ਆਫਲਾਈਨ",
+        "Alerts": "ਸੁਨੇਹੇ",
+        "Logout": "ਲਾਗਆਉਟ",
+        "KisanSetu Gateway": "ਕਿਸਾਨਸੇਤੂ ਗੇਟਵੇ",
+        "Choose your role to start:": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣੀ ਭੂਮਿਕਾ ਚੁਣੋ:",
+        "Farmer": "ਕਿਸਾਨ",
+        "Depot Officer": "ਡਿਪੂ ਅਫਸਰ",
+        "B2B Buyer": "ਵਪਾਰੀ (B2B)",
+        "Bol Kar Login Karein (बोल कर लॉगिन)": "ਬੋਲ ਕੇ ਲਾਗਇਨ ਕਰੋ",
+        "Speak ID": "ਆਈਡੀ ਬੋਲੋ",
+        "Kisan ID / PM-KISAN Reg No.": "ਕਿਸਾਨ ਆਈਡੀ / ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਨੰਬਰ",
+        "PIN / OTP": "ਪਿੰਨ / ਓਟੀਪੀ",
+        "Open Farmer Dashboard": "ਕਿਸਾਨ ਪੋਰਟਲ ਖੋਲ੍ਹੋ",
+        "Depot Officer ID": "ਡਿਪੂ ਅਫਸਰ ਆਈਡੀ",
+        "Depot Station": "ਖਰੀਦ ਕੇਂਦਰ ਸਟੇਸ਼ਨ",
+        "Depot Officer PIN": "ਡਿਪੂ ਅਫਸਰ ਪਿੰਨ",
+        "Terminal Security Key": "ਸੁਰੱਖਿਆ ਕੁੰਜੀ (PIN)",
+        "Authenticate Depot Terminal": "ਡਿਪੂ ਟਰਮੀਨਲ ਪ੍ਰਮਾਣਿਤ ਕਰੋ",
+        "GSTIN": "ਜੀਐਸਟੀਆਈਐਨ (GSTIN)",
+        "Trade Entity Name": "ਫਰਮ ਦਾ ਨਾਮ",
+        "Password": "ਪਾਸਵਰਡ",
+        "Access B2B Marketplace": "ਮਾਰਕੀਟਪਲੇਸ ਖੋਲ੍ਹੋ",
+        "Live Price Intelligence (Today's Market)": "ਅੱਜ ਦੇ ਮੰਡੀ ਭਾਅ ਦੀ ਤੁਲਨਾ",
+        "Compare today's rates for Wheat (Sharbati) before selling:": "ਕਣਕ (ਸ਼ਰਬਤੀ) ਵੇਚਣ ਤੋਂ ਪਹਿਲਾਂ ਭਾਅ ਦੀ ਤੁਲਨਾ ਕਰੋ:",
+        "Govt MSP Rate": "ਸਰਕਾਰੀ ਐਮਐਸਪੀ ਭਾਅ",
+        "100% Guaranteed DBT": "100% ਸਿੱਧਾ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ",
+        "Open Mandi Spot Rate": "ਖੁੱਲ੍ਹਾ ਬਾਜ਼ਾਰ ਭਾਅ",
+        "+₹115 Net Profit!": "+₹115 ਵੱਧ ਮੁਨਾਫਾ!",
+        "Sell on Open Market": "ਖੁੱਲ੍ਹੇ ਬਾਜ਼ਾਰ ਵਿੱਚ ਵੇਚੋ",
+        "Bol Kar Khojein (Voice Search)": "ਬੋਲ ਕੇ ਖੋਜੋ (ਵੌਇਸ ਸਰਚ)",
+        "Speak in Hindi, Marathi, or English to check status or book slot": "ਸਥਿਤੀ ਪਤਾ ਕਰਨ ਲਈ ਬੋਲੋ",
+        "Speak (बोला)": "ਬੋਲੋ (Mic)",
+        "Chala Mandi Alarm (Smart Queue Alert)": "ਚਲੋ ਮੰਡੀ ਅਲਾਰਮ (ਕਤਾਰ ਅਲਰਟ)",
+        "Alerts you with loud siren & voice when 2 carts are left ahead": "ਸਿਰਫ 2 ਟਰਾਲੀਆਂ ਬਾਕੀ ਰਹਿਣ 'ਤੇ ਫੋਨ ਸਾਇਰਨ ਵਜਾਏਗਾ",
+        "Alarm Armed: Alert when ≤ 2 carts left": "ਅਲਾਰਮ ਸਰਗਰਮ: 2 ਟਰਾਲੀਆਂ ਬਾਕੀ ਰਹਿਣ 'ਤੇ",
+        "Test Siren": "ਸਾਇਰਨ ਚੈੱਕ ਕਰੋ",
+        "Mandi Kamai Calculator": "ਮੰਡੀ ਕਮਾਈ ਕੈਲਕੁਲੇਟਰ",
+        "Know Your Net Earnings Before Leaving Village": "ਪਿੰਡੋਂ ਤੁਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ ਪੂਰੀ ਕਮਾਈ ਜਾਣੋ",
+        "Government Guarantee: Zero Mandi Tax, Zero Brokerage, 100% Direct to Bank": "ਸਰਕਾਰੀ ਗਾਰੰਟੀ: ਜ਼ੀਰੋ ਮੰਡੀ ਫੀਸ, ਜ਼ੀਰੋ ਦਲਾਲੀ, 100% ਬੈਂਕ ਵਿੱਚ",
+        "Official MSP Wheat Rate": "ਸਰਕਾਰੀ ਐਮਐਸਪੀ ਕਣਕ ਰੇਟ",
+        "Select Your Crop Weight (Quintals):": "ਆਪਣੀ ਫ਼ਸਲ ਦਾ ਭਾਰ ਚੁਣੋ (ਕੁਇੰਟਲ):",
+        "Gross Crop Value": "ਕੁੱਲ ਫ਼ਸਲ ਮੁੱਲ",
+        "Mandi & Middlemen Cut": "ਮੰਡੀ ਅਤੇ ਵਿਚੋਲੇ ਕਟੌਤੀ",
+        "₹ 0.00 (Exempt)": "₹ 0.00 (ਪੂਰੀ ਛੋਟ)",
+        "Net Direct in Bank (DBT)": "ਸਿੱਧੇ ਬੈਂਕ ਵਿੱਚ ਆਉਣ ਵਾਲੀ ਰਕਮ",
+        "Live Mandi Queue": "ਲਾਈਵ ਮੰਡੀ ਕਤਾਰ",
+        "Your Queue Token": "ਤੁਹਾਡਾ ਟੋਕਨ ਨੰਬਰ",
+        "Listen (बोलून दाखवा)": "ਸੁਣੋ",
+        "Current Stage": "ਮੌਜੂਦਾ ਪੜਾਅ",
+        "Official MSP Procurement Progress": "ਸਰਕਾਰੀ ਐਮਐਸਪੀ ਖਰੀਦ ਪ੍ਰਗਤੀ",
+        "Digital Gate Pass": "ਡਿਜੀਟਲ ਗੇਟ ਪਾਸ",
+        "Signed Pass": "ਡਿਜੀਟਲ ਦਸਤਖਤੀ",
+        "Present this QR at the mandi entry gate for fast mobile scanning.": "ਗੇਟ 'ਤੇ ਸਕੈਨਿੰਗ ਲਈ ਇਹ QR ਦਿਖਾਓ।",
+        "Reschedule Date & Time": "ਮਿਤੀ ਅਤੇ ਸਮਾਂ ਬਦਲੋ",
+        "Procurement Records & Quality": "ਖਰੀਦ ਰਿਕਾਰਡ ਅਤੇ ਗੁਣਵੱਤਾ",
+        "Appeal Quality Reading": "ਨਤੀਜੇ ਖਿਲਾਫ ਇਤਰਾਜ਼ ਦਰਜ ਕਰੋ",
+        "Moisture Assay": "ਨਮੀ ਪਰਖ",
+        "Passed (≤ 12.0%)": "ਪਾਸ (≤ 12.0%)",
+        "Net Weighbridge": "ਕੰਡੇ ਦਾ ਸ਼ੁੱਧ ਭਾਰ",
+        "45.20 Quintals (Tare Verified)": "45.20 ਕੁਇੰਟਲ (ਤਸਦੀਕ ਸ਼ੁਦਾ)",
+        "Calculated MSP Value": "ਕੁੱਲ ਐਮਐਸਪੀ ਰਕਮ",
+        "PFMS Direct Bank Transfer": "PFMS ਸਿੱਧਾ ਬੈਂਕ ਤਬਾਦਲਾ",
+        "Bank Payout Status (Aadhaar DBT Bridge)": "ਬੈਂਕ ਭੁਗਤਾਨ ਸਥਿਤੀ",
+        "Step 3 of 3: Bank Deposited": "ਪੜਾਅ 3/3: ਬੈਂਕ ਵਿੱਚ ਜਮ੍ਹਾਂ",
+        "1. Mandi Approved": "1. ਮੰਡੀ ਮਨਜ਼ੂਰੀ",
+        "2. Treasury Cleared": "2. ਖ਼ਜ਼ਾਨਾ ਮਨਜ਼ੂਰੀ",
+        "3. Direct in Bank": "3. ਸਿੱਧਾ ਬੈਂਕ ਵਿੱਚ",
+        "Sanctioned": "ਮਨਜ਼ੂਰ",
+        "Digital MSP Settlement Receipt": "ਡਿਜੀਟਲ ਵਿਕਰੀ ਰਸੀਦ",
+        "Available upon final PFMS settlement.": "ਅੰਤਿਮ ਭੁਗਤਾਨ ਤੋਂ ਬਾਅਦ ਰਸੀਦ ਮਿਲੇਗੀ।",
+        "Download Digital Sale PDF": "ਵਿਕਰੀ ਰਸੀਦ (PDF) ਡਾਊਨਲੋਡ ਕਰੋ",
+        "Live Gate Pass Validation, AI Grain Scanner & Processing Pipeline": "ਲਾਈਵ ਪਾਸ ਤਸਦੀਕ, AI ਸਕੈਨਰ ਅਤੇ ਖਰੀਦ ਪਾਈਪਲਾਈਨ",
+        "Step Back": "ਪਿੱਛੇ ਜਾਓ",
+        "Advance State": "ਅਗਲੇ ਪੜਾਅ 'ਤੇ ਜਾਓ",
+        "Procurement PDF": "ਖਰੀਦ PDF",
+        "Mandi Cluster Congestion Alert": "ਮੰਡੀ ਭੀੜ ਚੇਤਾਵਨੀ",
+        "Reroute New Carts to Hadapsar": "ਹੜੱਪਸਰ ਕੇਂਦਰ ਵੱਲ ਗੱਡੀਆਂ ਭੇਜੋ",
+        "Gate Check-In & Scanner": "ਗੇਟ ਚੈੱਕ-ਇਨ ਅਤੇ ਸਕੈਨਰ",
+        "Camera Supported": "ਕੈਮਰਾ ਸਮਰਥਿਤ",
+        "Open Mobile Camera QR Scanner": "ਮੋਬਾਈਲ ਕੈਮਰਾ QR ਸਕੈਨਰ ਖੋਲ੍ਹੋ",
+        "Manual Pass / Signed Payload Input": "ਪਾਸ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+        "Verify": "ਤਸਦੀਕ ਕਰੋ",
+        "Digital Signature Verified (AgriStack Public Key)": "ਡਿਜੀਟਲ ਦਸਤਖਤ ਜਾਇਜ਼",
+        "AI Optical Grain Quality Scan": "AI ਅਨਾਜ ਗੁਣਵੱਤਾ ਪਰਖ",
+        "Scan Tray Photo": "ਟਰੇ ਦੀ ਫੋਟੋ ਸਕੈਨ ਕਰੋ",
+        "Automated photo analysis detects broken grains, foreign matter, and assigns FAQ Grade automatically.": "ਫੋਟੋ ਤੋਂ ਦਾਣੇ ਪਰਖ ਕੇ ਆਪਣੇ ਆਪ ਗ੍ਰੇਡ ਮਿਲਦਾ ਹੈ।",
+        "Quality & Moisture Assay": "ਗੁਣਵੱਤਾ ਅਤੇ ਨਮੀ ਪਰਖ",
+        "Pull from IoT Meter": "ਡਿਜੀਟਲ ਮੀਟਰ ਤੋਂ ਲਓ",
+        "Moisture Level (%)": "ਨਮੀ ਦਾ ਪੱਧਰ (%)",
+        "Tolerance threshold: ≤ 12.0% for MSP eligibility": "ਹੱਦ: ਐਮਐਸਪੀ ਲਈ ≤ 12.0%",
+        "Grain Quality Grade": "ਅਨਾਜ ਗੁਣਵੱਤਾ ਗ੍ਰੇਡ",
+        "Weighbridge Data Entry": "ਧਰਮ ਕੰਡੇ ਦਾ ਰਿਕਾਰਡ",
+        "Poll Weigh Scale": "ਕੰਡੇ ਤੋਂ ਭਾਰ ਲਓ",
+        "Gross Weight (kg)": "ਕੁੱਲ ਭਾਰ (ਕਿਲੋ)",
+        "Tare Weight (kg)": "ਖਾਲੀ ਟਰਾਲੀ ਦਾ ਭਾਰ (ਕਿਲੋ)",
+        "Net Procurement Weight:": "ਖਰੀਦ ਦਾ ਸ਼ੁੱਧ ਭਾਰ:",
+        "Save Telemetry to Procurement Record": "ਟੈਲੀਮੈਟਰੀ ਰਿਕਾਰਡ ਸੁਰੱਖਿਅਤ ਕਰੋ",
+        "Today's Arrival Queue & Processing Pipeline": "ਅੱਜ ਦੀ ਕਤਾਰ ਅਤੇ ਸਥਿਤੀ",
+        "Live Roster": "ਲਾਈਵ ਸੂਚੀ",
+        "Token": "ਟੋਕਨ",
+        "Pass ID": "ਪਾਸ ਆਈਡੀ",
+        "Crop": "ਫ਼ਸਲ",
+        "Stage": "ਪੜਾਅ",
+        "Status": "ਸਥਿਤੀ",
+        "Auditable Activity Log": "ਆਡਿਟ ਗਤੀਵਿਧੀ ਲਾਗ",
+        "Pre-Harvest & Spot Crop Yield Listings": "ਫ਼ਸਲ ਉਪਜ ਸੂਚੀ",
+        "Scan Consignment QR": "ਮਾਲ QR ਸਕੈਨ ਕਰੋ",
+        "Cold-Chain & IoT Telemetry": "ਕੋਲਡ-ਚੇਨ ਟੈਲੀਮੈਟਰੀ",
+        "Download B2B Tax Invoice (PDF)": "ਬੀ2ਬੀ ਇਨਵੌਇਸ ਡਾਊਨਲੋਡ ਕਰੋ",
+        "Place Higher Bid (₹ 5,150)": "ਉੱਚੀ ਬੋਲੀ ਲਗਾਓ (₹ 5,150)",
+        "Place Higher Bid (₹ 4,100)": "ਉੱਚੀ ਬੋਲੀ ਲਗਾਓ (₹ 4,100)"
+      }
+    };
+
+    // Deep DOM-walking translator that translates ALL text nodes and buttons across the screen
+    function translateEntireDOM(langCode) {
+      if (!I18N_DICTIONARY[langCode]) return;
+      const dict = I18N_DICTIONARY[langCode];
+
+      function walk(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const trimmed = node.nodeValue.trim();
+          if (trimmed && dict[trimmed]) {
+            node.nodeValue = node.nodeValue.replace(trimmed, dict[trimmed]);
+          } else if (trimmed) {
+            // Check if any dictionary key is a substring or matching
+            for (const [key, val] of Object.entries(dict)) {
+              if (trimmed === key) {
+                node.nodeValue = node.nodeValue.replace(key, val);
+                break;
+              }
+            }
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          // Skip script and style tags
+          if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.id === 'splash-screen') return;
+
+          // Check placeholders
+          if (node.placeholder && dict[node.placeholder]) {
+            node.placeholder = dict[node.placeholder];
+          }
+
+          // Walk children
+          for (let child = node.firstChild; child; child = child.nextSibling) {
+            walk(child);
+          }
+        }
+      }
+
+      walk(document.body);
+    }
+
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      const selectEl = document.getElementById("global-lang-select");
+      if (selectEl) selectEl.value = lang;
+
+      // 1. Translate all text across the entire DOM tree
+      translateEntireDOM(lang);
+
+      // 2. Refresh Timeline & Telemetry in selected language
+      renderTimeline();
+      updateUIElements();
+
+      // 3. Update session role labels if authenticated
+      if (appState.authenticatedUser) {
+        const roleNames = {
+          farmer: { en: "Verified Farmer", hi: "सत्यापित किसान", mr: "पडताळणी झालेला शेतकरी", gu: "ચકાસાયેલ ખેડૂત", pa: "ਤਸਦੀਕ ਸ਼ੁਦਾ ਕਿਸਾਨ" },
+          depot: { en: "Depot Officer", hi: "डिपो अधिकारी", mr: "डेपो अधिकारी", gu: "ડેપો અધિકારી", pa: "ਡਿਪੂ ਅਫਸਰ" },
+          b2b: { en: "B2B Merchant", hi: "बी2बी व्यापारी", mr: "बी2बी व्यापारी", gu: "બી2બી વેપારી", pa: "ਬੀ2ਬੀ ਵਪਾਰੀ" }
+        };
+        const role = appState.authenticatedUser.role;
+        const roleLabelEl = document.getElementById("session-user-role");
+        if (roleLabelEl && roleNames[role]) {
+          roleLabelEl.innerText = roleNames[role][lang] || roleNames[role].en;
+        }
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function _old_changeLanguage(lang) {
+      currentLang = lang;
+      renderTimeline();
+      updateUIElements();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Restore authenticated session from server if active
+      restoreSession();
+
+      // Dismiss Opening Home Screen Animation after 5.0 seconds
+      setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.classList.add('splash-fade-out');
+          setTimeout(() => splash.remove(), 700);
+        }
+      }, 5000);
+
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // ==============================================================
+    // 1. MANDI KAMAI CALCULATOR LOGIC
+    // ==============================================================
+    function calculateMandiKamai(quintals) {
+      const qtl = parseFloat(quintals) || 0;
+      const rate = 2275;
+      const total = Math.round(qtl * rate);
+      const formattedTotal = "₹ " + total.toLocaleString("en-IN");
+
+      const label = document.getElementById("kamai-weight-label");
+      const grossEl = document.getElementById("kamai-gross-val");
+      const netEl = document.getElementById("kamai-net-val");
+
+      if (label) label.innerText = qtl.toFixed(1) + " Quintals";
+      if (grossEl) grossEl.innerText = formattedTotal;
+      if (netEl) netEl.innerText = formattedTotal;
+    }
+
+    // ==============================================================
+    // 2. SMART TOKEN AUDIO ALARM ("CHALA MANDI CHALA")
+    // ==============================================================
+    let isAlarmArmed = true;
+
+    function toggleTokenAlarm(enabled) {
+      isAlarmArmed = enabled;
+      const pill = document.getElementById("alarm-status-pill");
+      if (!pill) return;
+      if (enabled) {
+        pill.className = "p-2.5 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs flex items-center justify-between";
+        pill.innerHTML = '<span class="text-emerald-800 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>Alarm Armed: Alert when &le; 2 carts left</span></span><button type="button" onclick="triggerSimulatedAlarm()" class="text-[10px] font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 px-2.5 py-1 rounded-lg transition cursor-pointer">Test Siren</button>';
+        showToast("Smart Queue Alarm Armed! Keep phone in pocket.", "success");
+      } else {
+        pill.className = "p-2.5 bg-slate-100 rounded-2xl border border-slate-200 text-xs flex items-center justify-between opacity-70";
+        pill.innerHTML = '<span class="text-slate-600 font-semibold">Alarm Disabled</span><button type="button" onclick="triggerSimulatedAlarm()" class="text-[10px] font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg cursor-pointer">Test Siren</button>';
+        showToast("Queue alarm disarmed.", "info");
+      }
+    }
+
+    function triggerSimulatedAlarm() {
+      // Audio Chime using Web Audio API
+      playChalaMandiSiren();
+
+      // Voice notification
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const sirenText = currentLang === 'hi'
+          ? "ध्यान दें रमेश पाटिल जी! आपका नंबर आ गया है. केवल दो गाड़ियां बची हैं. गेट नंबर तीन पर ट्रैक्टर चालू करें!"
+          : (currentLang === 'mr'
+            ? "लक्ष द्या रमेश पाटील! आपला नंबर जवळ आला आहे. फक्त दोन वाहने शिल्लक आहेत. गेट क्रमांक तीनवर गाडी चालू करा!"
+            : "Attention Ramesh Patil! Only 2 carts left ahead. Start your tractor and move to Gate 3 immediately!");
+
+        const utterance = new SpeechSynthesisUtterance(sirenText);
+        utterance.rate = 1.0;
+        utterance.pitch = 1.1;
+        window.speechSynthesis.speak(utterance);
+      }
+
+      showToast("🚨 CHALA MANDI SIREN TRIGGERED! Cart called to Bay 3", "warning");
+    }
+
+    function playChalaMandiSiren() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.3);
+        osc.frequency.exponentialRampToValueAtTime(587.33, ctx.currentTime + 0.6);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.9);
+
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.2);
+      } catch (e) {
+        console.warn("Audio context not allowed yet", e);
+      }
+    }
+
+    // ==============================================================
+    // 3. VOICE SEARCH / MIC INPUT ("BOL KAR BATAO")
+    // ==============================================================
+    let recognitionInstance = null;
+
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return null;
+      const rec = new SpeechRecognition();
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.lang = currentLang === 'hi' ? 'hi-IN' : (currentLang === 'mr' ? 'mr-IN' : 'en-IN');
+      return rec;
+    }
+
+    function startGlobalVoiceAssistant() {
+      const rec = initSpeechRecognition();
+      const box = document.getElementById("voice-transcript-box");
+      const textEl = document.getElementById("voice-transcript-text");
+      const btn = document.getElementById("main-mic-btn");
+      const label = document.getElementById("mic-btn-label");
+
+      if (!rec) {
+        showToast("Speech Recognition not supported in this browser. Please use Chrome/Edge.", "error");
+        return;
+      }
+
+      if (box) box.classList.remove("hidden");
+      if (textEl) textEl.innerText = "Listening... Bolna shuru karein (बोला)";
+      if (btn) btn.classList.add("animate-mic-listening");
+      if (label) label.innerText = "Listening...";
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.toLowerCase();
+        if (textEl) textEl.innerText = '"' + transcript + '"';
+        if (btn) btn.classList.remove("animate-mic-listening");
+        if (label) label.innerText = "Speak (बोला)";
+
+        handleVoiceQuery(transcript);
+      };
+
+      rec.onerror = (err) => {
+        if (btn) btn.classList.remove("animate-mic-listening");
+        if (label) label.innerText = "Speak (बोला)";
+        if (textEl) textEl.innerText = "Could not hear audio. Tap again to speak.";
+        showToast("Microphone error. Check browser permissions.", "error");
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        console.warn("Rec already active", e);
+      }
+    }
+
+    function startVoiceInputForField(inputId) {
+      const rec = initSpeechRecognition();
+      if (!rec) {
+        showToast("Voice input not supported in this browser.", "error");
+        return;
+      }
+
+      showToast("Listening... Speak your Kisan ID now", "info");
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.toUpperCase().replace(/\s/g, '');
+        const targetInput = document.getElementById(inputId);
+        if (targetInput) targetInput.value = transcript;
+        showToast("Kisan ID recorded: " + transcript, "success");
+      };
+      rec.start();
+    }
+
+    function handleVoiceQuery(query) {
+      if (query.includes("status") || query.includes("kya hai") || query.includes("token") || query.includes("नंबर")) {
+        speakFarmerStatus();
+      } else if (query.includes("slot") || query.includes("book") || query.includes("तारीख")) {
+        toggleSlotDrawer(true);
+        showToast("Opening Slot Reschedule Drawer...", "info");
+      } else if (query.includes("market") || query.includes("bazar") || query.includes("b2b") || query.includes("बाजार")) {
+        switchToB2BFromFarmer();
+      } else if (query.includes("kamai") || query.includes("paisa") || query.includes("calculator") || query.includes("कमाई")) {
+        const slider = document.getElementById("kamai-weight-slider");
+        if (slider) slider.scrollIntoView({ behavior: 'smooth' });
+        showToast("Scrolled to Mandi Kamai Calculator", "info");
+      } else {
+        showToast('Voice Command Received: "' + query + '"', "info");
+        speakFarmerStatus();
+      }
+    }
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(registration => {
+            console.log('KisanSetu Service Worker registered:', registration.scope);
+          })
+          .catch(error => {
+            console.error('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+
+</html>

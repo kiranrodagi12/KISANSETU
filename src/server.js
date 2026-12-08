@@ -334,7 +334,7 @@ app.get('/api/stream', requireAuth, (req, res) => {
 });
 
 app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'API endpoint not found.' }));
-app.use(express.static(path.join(__dirname, '..'), { index: 'index.html', dotfiles: 'ignore' }));
+app.use(express.static(path.join(__dirname, '..', 'public'), { index: 'index.html', dotfiles: 'ignore' }));
 app.use(errorHandler);
 
 if (require.main === module) {
