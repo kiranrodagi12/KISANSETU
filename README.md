@@ -1,3 +1,19 @@
+#TO OPEN THE LINK THE ID AND PASSWORDS :
+1. Farmer – Ramesh Patil
+- Login ID: FARMER001
+- PIN: Farmer@123
+  
+  2. Depot Officer – Suresh Deshmukh
+- Login ID: OFFICER001
+- PIN: Officer@123
+  
+  3. B2B Buyer – AgroFoods Logistics Ltd
+- Login ID: BUYER001
+- Password: Buyer@123
+
+
+
+
 # KisanSetu Pro — Unified Smart Agricultural Hub
 ### Full-Stack Architecture & Production Blueprint
 
